@@ -1,0 +1,27 @@
+name: Build PC App
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the app
+        shell: bash
+        run: |
+          mkdir app
+          cp index.html app/
+          cd app
+          echo "const {app,BrowserWindow}=require('electron');app.whenReady().then(()=>{const w=new BrowserWindow({autoHideMenuBar:true});w.maximize();w.loadFile('index.html')});app.on('window-all-closed',()=>app.quit())" > main.js
+          echo '{"name":"nexus-x","productName":"NEXUS X","version":"1.0.0","main":"main.js","author":"me","description":"NEXUS X"}' > package.json
+          npm install --save-dev electron@38 electron-builder@26
+          npx electron-builder --win portable --publish never
+      - name: Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create pc-${{ github.run_number }} app/dist/*.exe --title "NEXUS X for PC" --notes "Windows app"
