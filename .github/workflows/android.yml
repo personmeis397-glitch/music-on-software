@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [index.html, .github/workflows/android.yml]
+    paths: [index.html, icon.png, .github/workflows/android.yml]
 
 jobs:
-  apk:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,17 +28,39 @@ jobs:
           cd app
           npm init -y
           npm install @capacitor/core@8 @capacitor/android@8
-          npm install -D @capacitor/cli@8
-          npx cap init "C-Next" com.nexusx.studio --web-dir www
+          npm install -D @capacitor/cli@8 @capacitor/assets
+          npx cap init "C-Next" io.github.personmeis397glitch.cnext --web-dir www
           npx cap add android
+          if [ -f ../icon.png ]; then
+            mkdir assets
+            cp ../icon.png assets/logo.png
+            npx capacitor-assets generate --android
+          fi
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
 
-      - name: Build APK
+      - name: Build release files
         run: |
           cd app/android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease bundleRelease
+
+      - name: Sign
+        env:
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > cnext.jks
+          mkdir release
+          OUT=app/android/app/build/outputs
+          TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $TOOLS/zipalign -p 4 $OUT/apk/release/app-release-unsigned.apk aligned.apk
+          $TOOLS/apksigner sign --ks cnext.jks --ks-key-alias cnext --ks-pass env:KEY_PASSWORD --out release/C-Next.apk aligned.apk
+          jarsigner -keystore cnext.jks -storepass:env KEY_PASSWORD -signedjar release/C-Next.aab $OUT/bundle/release/app-release.aab cnext
 
       - uses: actions/upload-artifact@v4
         with:
-          name: C-Next-Android
-          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          name: C-Next-release
+          path: |
+            release/C-Next.apk
+            release/C-Next.aab
