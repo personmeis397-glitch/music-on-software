@@ -19,7 +19,7 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 @media(max-width:700px){#crop .mid{flex-direction:column}#xTools{width:auto;flex-direction:row;order:2}#xFx{position:absolute;right:0;top:0;bottom:44px;z-index:5}}
 @media(max-height:500px){#xLow{display:none}body:has(#crop:not([hidden])) nav{padding:2px}#crop button{padding:3px 7px}}
 </style>
-<style>#xTools [data-a=fitlen]::before{content:"📏"}#xTools [data-t=select]::before{content:"⬚"}#xTools [data-a=trim]::before{content:"✂"}#xTools [data-a=cut]::before{content:"✄"}#xTools [data-a=copy]::before{content:"⧉"}#xTools [data-a=paste]::before{content:"📋"}#xTools [data-a=del]::before{content:"🗑"}#xTools [data-a=split]::before{content:"⫼"}#xTools [data-a=dup]::before{content:"❐"}#xTools [data-a=merge]::before{content:"🔗"}#xTools [data-a=mute]::before{content:"🔇"}#xTools [data-a=gap]::before{content:"⇿"}#xTools [data-a=fadeIn]::before{content:"◢"}#xTools [data-a=fadeOut]::before{content:"◣"}#xTools [data-a=volume]::before{content:"🔊"}#xTools [data-a=normalize]::before{content:"⚖"}#xTools [data-a=noise]::before{content:"🧹"}#xTools [data-a=silence]::before{content:"🔍"}#xTools [data-a=tune]::before{content:"🎯"}#xTools [data-a=pitch]::before{content:"♫"}#xTools [data-a=speed]::before{content:"⏱"}#xTools [data-a=reverse]::before{content:"⇄"}#xTools [data-t=brush]::before{content:"🪄"}#xTools [data-a=convert]::before{content:"🔄"}
+<style>#xTools [data-a=fitlen]::before{content:"📏"}#xTools [data-t=select]::before{content:"⬚"}#xTools [data-t=move]::before{content:"✥"}#xTools [data-a=trim]::before{content:"✂"}#xTools [data-a=cut]::before{content:"✄"}#xTools [data-a=copy]::before{content:"⧉"}#xTools [data-a=paste]::before{content:"📋"}#xTools [data-a=del]::before{content:"🗑"}#xTools [data-a=split]::before{content:"⫼"}#xTools [data-a=dup]::before{content:"❐"}#xTools [data-a=merge]::before{content:"🔗"}#xTools [data-a=mute]::before{content:"🔇"}#xTools [data-a=gap]::before{content:"⇿"}#xTools [data-a=fadeIn]::before{content:"◢"}#xTools [data-a=fadeOut]::before{content:"◣"}#xTools [data-a=volume]::before{content:"🔊"}#xTools [data-a=normalize]::before{content:"⚖"}#xTools [data-a=noise]::before{content:"🧹"}#xTools [data-a=silence]::before{content:"🔍"}#xTools [data-a=tune]::before{content:"🎯"}#xTools [data-a=pitch]::before{content:"♫"}#xTools [data-a=speed]::before{content:"⏱"}#xTools [data-a=reverse]::before{content:"⇄"}#xTools [data-t=brush]::before{content:"🪄"}#xTools [data-a=convert]::before{content:"🔄"}
 #crop{background:radial-gradient(circle at 0 100%,#3a0a18,#0c0b10 45%)}
 #crop button,#crop label.b,#crop select{background:linear-gradient(#23232b,#141419);border-color:#34343f;border-radius:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 #crop button:hover:not(:disabled),#crop label.b:hover{border-color:#fb3b5c;box-shadow:0 0 10px #fb3b5c55}
@@ -39,7 +39,7 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 <div id="crop" hidden>
 <div class="bar"><button id="xRec" >● Record</button><button id="xPlay" aria-label="Play or pause">▶</button><button id="xStop" aria-label="Stop">■</button><button id="xRew" >⏪</button><button id="xFwd" >⏩</button><button id="xLoop" >Loop</button><span id="xTime">00:00.000</span><button id="xUndo" >↶ Undo</button><button id="xRedo" >↷ Redo</button><button id="xIn" >Zoom +</button><button id="xOut" >Zoom −</button><button id="xFit" >Fit</button><button id="xZSel" >Zoom selection</button><button id="xMax" >Full space</button><button id="xExport" >Export</button></div>
 <div class="bar"><label class="b">Open file<input id="xOpen" type="file" accept="audio/*" multiple hidden></label><label class="b">Backing track<input id="xMusic" type="file" accept="audio/*" hidden></label><button id="xNoMusic" hidden>✕</button><button id="xAll">Edit all tracks</button><button id="xTog" class="on">Play together</button><button id="xMute">Mute track</button><button id="xTakes" >Synth/piano takes</button><button id="xMic" >Mic setup</button><button id="xTogT" >Tools</button><button id="xTogF" >Effects</button><button id="xTogB" >Details</button><div id="xMeter"><i></i></div><span id="xNote">—</span><div id="xCents"><i></i></div></div>
-<div class="mid"><div id="xTools"><button data-t="select">Select</button><button data-a="trim">Crop</button><button data-a="cut">Cut</button><button data-a="copy">Copy</button><button data-a="paste">Paste</button><button data-a="del">Delete</button><button data-a="split">Split</button><button data-a="dup">Duplicate</button><button data-a="merge">Merge</button><button data-a="mute">Silence</button><button data-a="gap">Add gap</button><button data-a="fadeIn">Fade in</button><button data-a="fadeOut">Fade out</button><button data-a="volume">Volume</button><button data-a="normalize">Normalize</button><button data-a="noise">Noise clean</button><button data-a="silence">Find silence</button><button data-a="tune">Auto-tune</button><button data-a="pitch">Pitch</button><button data-a="speed">Speed</button><button data-a="fitlen">Fit length</button><button data-a="reverse">Reverse</button><button data-t="brush">FX brush</button><button data-a="convert">Convert</button></div>
+<div class="mid"><div id="xTools"><button data-t="select">Select</button><button data-t="move">Move</button><button data-a="trim">Crop</button><button data-a="cut">Cut</button><button data-a="copy">Copy</button><button data-a="paste">Paste</button><button data-a="del">Delete</button><button data-a="split">Split</button><button data-a="dup">Duplicate</button><button data-a="merge">Merge</button><button data-a="mute">Silence</button><button data-a="gap">Add gap</button><button data-a="fadeIn">Fade in</button><button data-a="fadeOut">Fade out</button><button data-a="volume">Volume</button><button data-a="normalize">Normalize</button><button data-a="noise">Noise clean</button><button data-a="silence">Find silence</button><button data-a="tune">Auto-tune</button><button data-a="pitch">Pitch</button><button data-a="speed">Speed</button><button data-a="fitlen">Fit length</button><button data-a="reverse">Reverse</button><button data-t="brush">FX brush</button><button data-a="convert">Convert</button></div>
 <div class="center"><div class="bar" id="xTabs"></div><div id="xWrap"><canvas id="xWave"></canvas><div id="xEmpty">Press Record to sing, or Open file.<br>Drag to select, then Crop.</div></div><input id="xScroll" type="range" min="0" max="1000" aria-label="Scroll">
 <div id="xLow" hidden><div class="bar">Start <input class="t" id="xS" type="text">End <input class="t" id="xE" type="text">Length <input class="t" id="xL" type="text" readonly></div><canvas id="xSpec"></canvas></div></div>
 <div id="xFx"><button id="xApply" class="full">Apply effects to selection</button><div id="xRack"></div><div id="xMix"></div></div></div>
@@ -389,17 +389,32 @@ if(!prof){var x=mono(c),q=[];for(var a=0;a+N<=x.length;a+=N){var e=0;for(var i=a
 var w=new F(N);for(i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*P*i/N);
 return map(c,function(x){var o=new F(x.length),last=new F(N).fill(1),re=new F(N),im=new F(N);for(var a=-N+H;a<x.length;a+=H){for(var i=0;i<N;i++){re[i]=(x[a+i]||0)*w[i];im[i]=0}fft(re,im);for(i=0;i<N;i++){var m=Math.hypot(re[i],im[i])+1e-9,g=Math.max(floor,1-1.8*prof[i]/m);g=last[i]=Math.max(g,last[i]*.6);re[i]*=g;im[i]*=-g}fft(re,im);for(i=0;i<N;i++)if(a+i>=0&&a+i<x.length)o[a+i]+=re[i]/N*w[i]/1.5}return o})}
 function findSilences(c,sr,db,min){var x=mono(c),B=Math.round(sr*.01),th=Math.pow(10,db/20),o=[],s=-1;for(var a=0;a<x.length+B;a+=B){var q=a<x.length;if(q)for(var i=a;i<Math.min(x.length,a+B);i++)if(Math.abs(x[i])>th){q=false;break}if(q){if(s<0)s=a}else if(s>=0){var e=Math.min(a,x.length);if(e-s>=min*sr)o.push([s,e]);s=-1}}return o}
-function detect(x,a,sr){var st=Math.max(1,sr/11025|0),r=sr/st,N=Math.min(512,(x.length-a)/st/2|0),lo=r/1000|0,hi=Math.min(N,r/70|0),d=[1],sum=0,e=0,i,t;for(i=0;i<N;i++)e+=Math.pow(x[a+i*st]||0,2);if(e/N<1e-4)return 0;
+function detect(x,a,sr,fmin,fmax,th){fmin=fmin||70;fmax=fmax||1000;th=th||.15;var st=Math.max(1,sr/(fmax>1000?22050:11025)|0),r=sr/st,N=Math.min(512,(x.length-a)/st/2|0),lo=r/fmax|0,hi=Math.min(N,r/fmin|0),d=[1],sum=0,e=0,i,t;for(i=0;i<N;i++)e+=Math.pow(x[a+i*st]||0,2);if(e/N<1e-4)return 0;
 for(t=1;t<=hi;t++){var s=0;for(i=0;i<N;i++){var v=(x[a+i*st]||0)-(x[a+(i+t)*st]||0);s+=v*v}sum+=s;d[t]=s*t/(sum||1)}
-for(t=Math.max(2,lo);t<hi;t++)if(d[t]<.15){while(t+1<hi&&d[t+1]<d[t])t++;var p=d[t-1],n=d[t+1],k=p-2*d[t]+n;return r/(t+(k?(p-n)/(2*k):0))}return 0}
+for(t=Math.max(2,lo);t<hi;t++)if(d[t]<th){while(t+1<hi&&d[t+1]<d[t])t++;var p=d[t-1],n=d[t+1],k=p-2*d[t]+n;return r/(t+(k?(p-n)/(2*k):0))}return 0}
 function stretch(c,sr,f){var N=Math.round(sr*.05),H=N>>1,S=Math.round(sr*.012),n=Math.max(1,Math.round(c[0].length*f)),m=mono(c),o=silence(n,c.length),w=new F(n),prev=-1;
 for(var at=0;at<n;at+=H){var p=Math.round(at/f),best=p;if(prev>=0){var bs=-1e9;for(var k=-S;k<=S;k+=4){var s=0;for(var i=0;i<H;i+=4)s+=(m[p+k+i]||0)*(m[prev+H+i]||0);if(s>bs){bs=s;best=p+k}}}prev=best;for(i=0;i<N&&at+i<n;i++){var h=.5-.5*Math.cos(2*P*(i+.5)/N);w[at+i]+=h;for(var j=0;j<c.length;j++)o[j][at+i]+=(c[j][best+i]||0)*h}}
 o.forEach(function(d){for(var i=0;i<n;i++)if(w[i]>1e-3)d[i]/=w[i]});return o}
 function pitchShift(c,sr,s){var r=Math.pow(2,s/12);return resample(stretch(c,sr,r),r)}
-function tune(c,sr,key,scale,str,ms){var m=mono(c),n=m.length,B=512,per=[],rat=[],S={chromatic:[0,1,2,3,4,5,6,7,8,9,10,11],major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10]}[scale],a=ms?Math.exp(-B/(sr*ms/1000)):0,cur=0;
-for(var i=0;i<n;i+=B){var f=detect(m,i,sr),semi=0;if(f){var note=69+12*Math.log2(f/440),best=1e9;for(var k=Math.floor(note)-3;k<=note+3;k++)if(S.indexOf(((k-key)%12+12)%12)>=0&&Math.abs(k-note)<Math.abs(best))best=k-note;semi=best*str}cur=semi+(cur-semi)*a;per.push(f?sr/f:0);rat.push(f?Math.pow(2,cur/12):1)}
-var o=silence(n,c.length),w=new F(n),mark=0;for(var t=0;t<n;){var q=Math.min(per.length-1,t/B|0),T=per[q]||sr*.005,L=Math.round(T),ct=Math.round(t);while(mark+L/2<t)mark+=L;for(var j=-L;j<L;j++){var y=ct+j;if(y<0||y>=n)continue;var h=.5+.5*Math.cos(P*j/L);w[y]+=h;for(var z=0;z<c.length;z++)o[z][y]+=(c[z][mark+j]||0)*h}t+=T/rat[q]}
-o.forEach(function(d,z){for(var i=0;i<n;i++)d[i]=w[i]>.05?d[i]/w[i]:c[z][i]});return o}
+function tune(c,sr,o){var m=mono(c),n=m.length,B=256,per=[],rat=[],hz=[],R={soprano:[180,1200],tenor:[100,800],bass:[60,450],inst:[50,1600]}[o.range],th={strict:.1,normal:.15,loose:.25}[o.track];
+for(var i=0;i<n;i+=B)hz.push(detect(m,Math.max(0,i-1024),sr,R[0],R[1],th));
+var cur=0,tg=null,held=0,dt=B/sr*1000;
+for(var q=0;q<hz.length;q++){var f=hz[q],v=[hz[q-1],f,hz[q+1]].filter(Boolean).sort(function(a,b){return a-b});if(f&&v.length===3)f=v[1];
+if(!f){cur=0;tg=null;held=0;per.push(0);rat.push(1);continue}
+var note=69+12*Math.log2(f/440),near=null;for(var k=Math.floor(note)-12;k<=note+12;k++)if(o.notes.indexOf((k%12+12)%12)>=0&&(near===null||Math.abs(k-note)<Math.abs(near-note)))near=k;
+if(tg===null||Math.abs(near-note)<Math.abs(tg-note)-.15){tg=near;held=0}else held+=dt;
+var err=tg-note;if(o.flex)err*=Math.min(1,Math.abs(err)*100/o.flex);
+var ms=o.retune+(held>150?o.humanize*4*Math.min(1,(held-150)/200):0),a=ms?Math.exp(-dt/ms):0;
+cur=err*o.str+(cur-err*o.str)*a;per.push(sr/f);rat.push(Math.pow(2,cur/12))}
+var out=silence(n,c.length),w=new F(n),mk=null,nx=null;
+function at(d,p){var k=Math.floor(p),u=d[k]||0;return u+((d[k+1]||0)-u)*(p-k)}
+function next(from,T){var L=Math.round(T),S=Math.max(2,Math.round(T/8)),step=Math.max(1,L/96|0),sc=[],best=0,r0=Math.round(from);
+for(var k=-S;k<=S;k++){var xy=0,yy=1e-9;for(var i=-L;i<L;i+=step){var a=m[r0+i]||0,b=m[r0+L+k+i]||0;xy+=a*b;yy+=b*b}sc.push(xy/Math.sqrt(yy));if(sc[sc.length-1]>sc[best])best=sc.length-1}
+var l=sc[best-1],h=sc[best+1],d=l-2*sc[best]+h,fr=l!==undefined&&h!==undefined&&d?(l-h)/(2*d):0;return from+L+best-S+fr}
+for(var t=0;t<n;){var x=Math.min(per.length-1,t/B|0),T=per[x],v=!!T;
+if(!v){T=sr*.005;mk=nx=null}else if(mk===null){mk=t;nx=null}else for(var g=0;g<50;g++){if(nx===null)nx=next(mk,T);if(nx<=mk||Math.abs(nx-t)>=Math.abs(mk-t))break;mk=nx;nx=null}
+var src=v?mk:t;for(var y=Math.max(0,Math.ceil(t-T));y<t+T&&y<n;y++){var off=y-t,h=.5+.5*Math.cos(P*off/T);w[y]+=h;for(var z=0;z<c.length;z++)out[z][y]+=at(c[z],src+off)*h}t+=T/rat[x]}
+out.forEach(function(d,z){for(var i=0;i<n;i++)d[i]=w[i]>.05?d[i]/w[i]:c[z][i]});return out}
 function wav(c,sr,bits){var n=c[0].length,k=c.length,by=bits/8,v=new DataView(new ArrayBuffer(44+n*k*by));function str(o,s){for(var i=0;i<4;i++)v.setUint8(o+i,s.charCodeAt(i))}str(0,'RIFF');v.setUint32(4,36+n*k*by,true);str(8,'WAVE');str(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,bits===32?3:1,true);v.setUint16(22,k,true);v.setUint32(24,sr,true);v.setUint32(28,sr*k*by,true);v.setUint16(32,k*by,true);v.setUint16(34,bits,true);str(36,'data');v.setUint32(40,n*k*by,true);var o=44;for(var i=0;i<n;i++)for(var j=0;j<k;j++,o+=by){var s=c[j][i];if(bits===32){v.setFloat32(o,s,true);continue}s=Math.max(-1,Math.min(1,s));if(bits===16)v.setInt16(o,s*32767,true);else{var x=s*8388607|0;v.setUint16(o,x&65535,true);v.setInt8(o+2,x>>16)}}return v.buffer}
 return{EQF:EQF,slice:slice,clone:clone,silence:silence,concat:concat,peak:peak,gain:gain,normalize:normalize,fade:fade,reverse:reverse,mono:mono,resample:resample,highpass:highpass,eq:eq,compress:compress,limit:limit,deess:deess,delay:delay,chorus:chorus,reverb:reverb,fft:fft,noiseProfile:noiseProfile,denoise:denoise,findSilences:findSilences,detect:detect,stretch:stretch,pitchShift:pitchShift,tune:tune,wav:wav}})();
 </script>
@@ -608,24 +623,22 @@ var CROP = (function () {
     end.appendChild(no); end.appendChild(yes); box.appendChild(end); d.hidden = false;
   }
 
-  /* Crop keeps the selection on top; Cut keeps what comes before it. Either way the last part
-     (after the selection) goes on its own track below, starting where the top one ends. */
-  function keepLast(crop) {
+  /* Crop and Cut move the selected part to its own track below, at the same time position.
+     The top track keeps the rest, with silence where the part was, so nothing is lost. */
+  function dropBelow(crop) {
     var t = needSel(); if (!t) return;
     var list = (editAll ? tabs.slice() : [t]).map(function (u) { var r = editAll ? span(t, u) : t.sel; return { u: u, a: Math.round(r[0]), b: Math.round(r[1]) }; })
       .filter(function (x) { return x.b > x.a; });
-    var added = 0; grp = ++gid;
+    grp = ++gid;
     list.forEach(function (x) {
-      var u = x.u, n = len(u), top = crop ? DSP.slice(u.ch, x.a, x.b) : DSP.slice(u.ch, 0, x.a), made = null;
-      if (x.b < n) {
-        var quiet = u.ch.map(function () { return new Float32Array(top[0].length); });
-        made = { id: ++uid, name: u.name + ' (last part)', ch: DSP.concat([quiet, DSP.slice(u.ch, x.b, n)]), sr: u.sr, muted: u.muted, sel: null, pos: 0, start: 0, spp: 0, undo: [], redo: [], ver: 0, silences: [] };
-      }
-      commit(u, top, null, crop ? 0 : x.a);
-      if (made) { u.undo[u.undo.length - 1].made = made; tabs.splice(tabs.indexOf(u) + 1, 0, made); added++; save(made); }
+      var u = x.u, quiet = function (n) { return DSP.silence(n, u.ch.length); };
+      var top = DSP.concat([DSP.slice(u.ch, 0, x.a), quiet(x.b - x.a), DSP.slice(u.ch, x.b, len(u))]);
+      var made = { id: ++uid, name: u.name + (crop ? ' (cropped part)' : ' (cut part)'), ch: DSP.concat([quiet(x.a), DSP.slice(u.ch, x.a, x.b)]), sr: u.sr, muted: u.muted, sel: null, pos: 0, start: 0, spp: 0, undo: [], redo: [], ver: 0, silences: [] };
+      commit(u, top, null, x.a);
+      u.undo[u.undo.length - 1].made = made; tabs.splice(tabs.indexOf(u) + 1, 0, made); save(made);
     });
     grp = 0; cur = tabs.indexOf(t); fit(); refresh();
-    say((crop ? 'Cropped.' : 'Cut.') + (added ? ' The last part is on the track below.' : ''));
+    say((crop ? 'Cropped.' : 'Cut.') + ' The selected part is now on the track below.');
   }
   /* undo removes the track that Crop or Cut added; redo puts it back */
   function swapMade(u, made, undoing) {
@@ -639,10 +652,10 @@ var CROP = (function () {
   /* ---- tool actions ---- */
   var NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var ACT = {
-    trim: function () { keepLast(true); },
+    trim: function () { dropBelow(true); },
     del: function () { var t = needSel(); if (!t) return; if (editAll) { every(function (u, a, b) { commit(u, DSP.concat([DSP.slice(u.ch, 0, a), DSP.slice(u.ch, b, len(u))]), null, a); }); say('Deleted on all tracks'); return; } var a = t.sel[0]; commit(t, DSP.concat([DSP.slice(t.ch, 0, a), DSP.slice(t.ch, t.sel[1], len(t))]), null, a); say('Deleted'); },
     copy: function () { var t = needSel(); if (!t) return; clip = { ch: DSP.slice(t.ch, t.sel[0], t.sel[1]), sr: t.sr }; say('Copied'); },
-    cut: function () { if (!needSel()) return; ACT.copy(); keepLast(false); },
+    cut: function () { if (!needSel()) return; ACT.copy(); dropBelow(false); },
     paste: function () {
       var t = need(); if (!clip) { say('Copy or cut something first.'); return; }
       if (rec || busy) return;
@@ -716,12 +729,26 @@ var CROP = (function () {
     },
     tune: function () {
       if (!need()) return;
-      dialog('Pitch correct (auto-tune)', [
+      dialog('Auto-Tune', [
+        { k: 'preset', n: 'Sound', v: 'natural', options: [['natural', 'Natural (polished)'], ['hard', 'Hard tune (robotic)'], ['manual', 'Manual (use settings below)']] },
         { k: 'key', n: 'Key (Sa)', v: 0, options: NOTES.map(function (n, i) { return [i, n]; }) },
-        { k: 'scale', n: 'Scale', v: 'chromatic', options: [['chromatic', 'All 12 notes'], ['major', 'Major / Bilawal'], ['minor', 'Natural minor / Asavari']] },
-        { k: 'str', n: 'Strength (%)', v: 80, min: 0, max: 100 }, { k: 'spd', n: 'Retune time (ms)', v: 40, min: 0, max: 400 }
-      ], function (v) { process('Pitch correct', function (p, sr) { return DSP.tune(p, sr, +v.key, v.scale, v.str / 100, v.spd); }); },
-      'For one voice singing alone. Use a slow retune time to keep your gamaks and vibrato natural.');
+        { k: 'scale', n: 'Scale', v: 'major', options: [['major', 'Major / Bilawal'], ['minor', 'Natural minor / Asavari'], ['harmonic', 'Harmonic minor'], ['kalyan', 'Kalyan / Lydian'], ['khamaj', 'Khamaj / Mixolydian'], ['kafi', 'Kafi / Dorian'], ['bhairavi', 'Bhairavi / Phrygian'], ['bhairav', 'Bhairav'], ['majpent', 'Major pentatonic'], ['minpent', 'Minor pentatonic'], ['chromatic', 'All 12 notes']] },
+        { k: 'custom', n: 'Or only these notes (e.g. C D E G A)', type: 'text', v: '' },
+        { k: 'range', n: 'Voice type', v: 'tenor', options: [['soprano', 'Soprano'], ['tenor', 'Alto / tenor'], ['bass', 'Baritone / bass'], ['inst', 'Instrument']] },
+        { k: 'track', n: 'Tracking', v: 'normal', options: [['strict', 'Strict (clean, quiet take)'], ['normal', 'Normal'], ['loose', 'Loose (breathy or noisy)']] },
+        { k: 'retune', n: 'Retune speed (ms, 0 = robotic)', v: 30, min: 0, max: 400 },
+        { k: 'humanize', n: 'Humanize (relaxes long notes)', v: 20, min: 0, max: 100 },
+        { k: 'flex', n: 'Flex-Tune (cents left natural)', v: 10, min: 0, max: 50 },
+        { k: 'str', n: 'Strength (%)', v: 100, min: 0, max: 100 }
+      ], function (v) {
+        var S = { major: [0,2,4,5,7,9,11], minor: [0,2,3,5,7,8,10], harmonic: [0,2,3,5,7,8,11], kalyan: [0,2,4,6,7,9,11], khamaj: [0,2,4,5,7,9,10], kafi: [0,2,3,5,7,9,10], bhairavi: [0,1,3,5,7,8,10], bhairav: [0,1,4,5,7,8,11], majpent: [0,2,4,7,9], minpent: [0,3,5,7,10], chromatic: [0,1,2,3,4,5,6,7,8,9,10,11] };
+        var words = v.custom.trim().toUpperCase().split(/[\s,]+/).filter(Boolean), own = words.map(function (w) { return NOTES.indexOf(w); });
+        if (own.indexOf(-1) >= 0) { say('Write notes like C C# D F. Use # for sharps.'); return; }
+        var o = { notes: own.length ? own : S[v.scale].map(function (x) { return (x + +v.key) % 12; }), range: v.range, track: v.track, retune: v.retune, humanize: v.humanize, flex: v.flex, str: v.str / 100 };
+        if (v.preset === 'natural') { o.retune = 30; o.humanize = 20; o.flex = 10; o.str = 1; }
+        if (v.preset === 'hard') { o.retune = 0; o.humanize = 0; o.flex = 0; o.str = 1; }
+        process('Auto-Tune', function (p, sr) { return DSP.tune(p, sr, o); });
+      }, 'For one voice singing alone, without reverb. Natural and Hard set their own speed, Humanize, Flex and strength. Choose Manual to use yours.');
     },
     pitch: function () { if (!need()) return; dialog('Pitch change', [{ k: 's', n: 'Semitones', v: 1, step: 0.5, min: -12, max: 12 }], function (v) { var s = Math.max(-12, Math.min(12, v.s)); process('Pitch change', function (p, sr) { return DSP.pitchShift(p, sr, s); }); }, 'Changes the key without changing the speed.'); },
     speed: function () { if (!need()) return; dialog('Speed change', [{ k: 'p', n: 'Speed (%)', v: 100, min: 50, max: 200 }], function (v) { var s = Math.max(50, Math.min(200, v.p)) / 100; process('Speed change', function (p, sr) { return DSP.stretch(p, sr, 1 / s); }); }, 'Changes the tempo without changing the key.'); },
@@ -817,7 +844,7 @@ var CROP = (function () {
     var a = at != null ? at : t.pos, b = len(t), looping = false;
     if (t.sel && at == null) { b = t.sel[1]; if (a < t.sel[0] || a >= b) a = t.sel[0]; looping = loop; }
     else if (loop) { a = 0; looping = true; }
-    if (a >= len(t)) a = 0;
+    if (a >= (together && !t.sel ? Math.floor(longest(t)) : len(t))) a = 0;
     a = Math.floor(a);
     var start = function () {
       var ch = t.ch;
@@ -826,6 +853,8 @@ var CROP = (function () {
         if (!t.cache || t.cache.key !== key) t.cache = { key: key, ch: blend(t.ch, runFx(DSP.concat([t.ch, DSP.silence(fxTail(t.sr), t.ch.length)]), t.sr)) };
         ch = t.cache.ch;
       }
+      var full = Math.round(longest(t));
+      if (together && !t.sel && !looping && full > ch[0].length) ch = DSP.concat([ch, DSP.silence(full - ch[0].length, ch.length)]);
       var s = ac.createBufferSource(); s.buffer = toBuffer(ch, t.sr); s.connect(voiceG);
       var end = (b === len(t) && !looping) ? ch[0].length : b;
       s.loop = looping; if (looping) { s.loopStart = (t.sel ? t.sel[0] : 0) / t.sr; s.loopEnd = b / t.sr; }
@@ -859,7 +888,7 @@ var CROP = (function () {
     if (p.music) try { p.music.stop(); } catch (e) {}
     $('xPlay').textContent = '▶'; draw();
   }
-  function pause() { var t = T(); if (!playing || !t) return; t.pos = Math.min(len(t), Math.round(curPos())); stop(); refresh(); }
+  function pause() { var t = T(); if (!playing || !t) return; t.pos = Math.min(together ? Math.floor(longest(t)) : len(t), Math.round(curPos())); stop(); refresh(); }
   function restart() { var t = T(), p = curPos(); stop(); if (t) { t.pos = Math.round(Math.min(p, len(t))); play(); } }
 
   /* ---- recording ---- */
@@ -1013,6 +1042,7 @@ var CROP = (function () {
     var area = H - RUL - (music ? 34 : 0); LH = area / tabs.length;
     tabs.forEach(function (u, i) {
       var v = { ch: u.ch, peaks: peaks(u), sr: u.sr, start: t.start / t.sr * u.sr, spp: t.spp / t.sr * u.sr }, top = RUL + i * LH;
+      if (drag && drag.move && (editAll || i === cur)) v.start -= drag.d / t.sr * u.sr;
       if (i === cur) { g.fillStyle = '#1a1620'; g.fillRect(0, top, W, LH); }
       g.globalAlpha = u.muted ? 0.3 : 1; lane(v, top, LH); g.globalAlpha = 1;
       g.fillStyle = '#fff'; g.font = '11px system-ui'; g.fillText((u.muted ? '(muted) ' : '') + u.name, 4, top + 12); g.fillStyle = '#555866'; g.fillRect(0, top + LH - 1, W, 1);
@@ -1113,6 +1143,32 @@ var CROP = (function () {
   /* ---- mouse and touch on the waveform ---- */
   var drag = null, pts = new Map(), pinch = 0;
   function at(t, x) { return Math.round(Math.max(0, Math.min(len(t), t.start + x * t.spp))); }
+  /* Move tool: a track's position is the exact silence in front of it, so moving adds or removes only that */
+  function lead(u) {
+    return u.ch.reduce(function (m, c) { var i = 0; while (i < m && c[i] === 0) i++; return i; }, len(u));
+  }
+  function movers(t) { return editAll ? tabs.slice() : [t]; }
+  function shift(t, d) {
+    var min = Math.max.apply(null, movers(t).map(function (u) { return -lead(u) / u.sr * t.sr; }));
+    return Math.round(Math.max(min, d));
+  }
+  /* up and down with Move changes the track order */
+  function reorder(to) {
+    to = Math.max(0, Math.min(tabs.length - 1, to)); if (to === cur) return;
+    var t = tabs.splice(cur, 1)[0]; tabs.splice(to, 0, t); cur = to; saveOrder(); drawTabs(); draw();
+    say(t.name + ' is now track ' + (to + 1) + ' of ' + tabs.length + (to === 0 ? ' (top).' : to === tabs.length - 1 ? ' (bottom).' : '.'));
+  }
+  function saveOrder() { try { localStorage.setItem('nxCropOrder', JSON.stringify(tabs.map(function (u) { return u.id; }))); } catch (e) {} }
+  function moveBy(t, d) {
+    grp = ++gid;
+    movers(t).forEach(function (u) {
+      var n = Math.round(d / t.sr * u.sr); if (!n) return;
+      var out = n > 0 ? DSP.concat([DSP.silence(n, u.ch.length), u.ch]) : DSP.slice(u.ch, Math.min(-n, lead(u)), len(u));
+      commit(u, out, null, u.pos);
+    });
+    grp = 0; say('Moved. Audio now starts at ' + fmt(lead(t) / t.sr) + '. Undo puts it back.');
+  }
+
   cv.addEventListener('pointerdown', function (e) {
     var t = T(); if (!t || rec || busy) return;
     cv.setPointerCapture(e.pointerId); var x = e.offsetX; var i = Math.floor((e.offsetY - RUL) / LH); if (!pts.size && e.offsetY >= RUL && i !== cur && tabs[i]) { show(i); t = T(); } pts.set(e.pointerId, x);
@@ -1120,6 +1176,7 @@ var CROP = (function () {
     if (pts.size === 2) { var v = Array.from(pts.values()); pinch = Math.abs(v[0] - v[1]); drag = null; return; }
     stop();
     var s = at(t, x);
+    if (tool === 'move' && e.offsetY >= RUL) { drag = { move: true, x: x, y: e.offsetY, d: 0, axis: '' }; t.sel = null; cv.style.cursor = 'grabbing'; refresh(); return; }
     if (t.sel && Math.abs(X(t, t.sel[0]) - x) < 10) drag = { a: t.sel[1], x: x, moved: true };
     else if (t.sel && Math.abs(X(t, t.sel[1]) - x) < 10) drag = { a: t.sel[0], x: x, moved: true };
     else if (e.shiftKey) { var a = t.sel ? (s < t.sel[0] ? t.sel[1] : t.sel[0]) : t.pos; drag = { a: a, x: x, moved: true }; t.sel = [Math.min(a, s), Math.max(a, s)]; }
@@ -1131,8 +1188,18 @@ var CROP = (function () {
     var t = T(); if (!t) return;
     if (pts.has(e.pointerId)) pts.set(e.pointerId, e.offsetX);
     if (pts.size === 2 && pinch) { var v = Array.from(pts.values()), d = Math.abs(v[0] - v[1]); if (d > 10) { zoom(pinch / d, (v[0] + v[1]) / 2); pinch = d; } return; }
-    if (!drag) { cv.style.cursor = t.sel && (Math.abs(X(t, t.sel[0]) - e.offsetX) < 10 || Math.abs(X(t, t.sel[1]) - e.offsetX) < 10) ? 'ew-resize' : tool === 'brush' ? 'crosshair' : 'text'; return; }
+    if (!drag) { cv.style.cursor = t.sel && (Math.abs(X(t, t.sel[0]) - e.offsetX) < 10 || Math.abs(X(t, t.sel[1]) - e.offsetX) < 10) ? 'ew-resize' : tool === 'brush' ? 'crosshair' : tool === 'move' ? 'grab' : 'text'; return; }
     var x = e.offsetX;
+    if (drag.move) {
+      if (!drag.axis) {
+        var dx = Math.abs(x - drag.x), dy = Math.abs(e.offsetY - drag.y);
+        if (Math.max(dx, dy) <= 6) return;
+        drag.axis = dy > dx && tabs.length > 1 ? 'v' : 'h';
+      }
+      if (drag.axis === 'v') { reorder(Math.floor((e.offsetY - RUL) / LH)); return; }
+      drag.moved = true; drag.d = shift(t, (x - drag.x) * t.spp); draw();
+      say('Start of audio: ' + fmt((lead(t) + drag.d) / t.sr)); return;
+    }
     if (x < 0) t.start += x * t.spp * 0.3; else if (x > W) t.start += (x - W) * t.spp * 0.3;
     clampView(t);
     var s = at(t, x);
@@ -1143,6 +1210,7 @@ var CROP = (function () {
   function up(e) {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = 0;
     var t = T(); if (!drag || !t) { drag = null; return; }
+    if (drag.move) { var d = drag.d; drag = null; cv.style.cursor = 'grab'; if (d && e.type === 'pointerup') moveBy(t, d); else refresh(); return; }
     if (!drag.seek && !drag.moved) { t.sel = null; t.pos = drag.a; }
     else if (t.sel && t.sel[1] - t.sel[0] < 1) t.sel = null;
     else if (t.sel) t.pos = t.sel[0];
@@ -1195,7 +1263,7 @@ var CROP = (function () {
   /* ---- autosave on this device ---- */
   var db = null, saveTimers = {};
   function store(fn) { if (!db) return; try { var tx = db.transaction('t', 'readwrite'); tx.onerror = tx.onabort = function () { $('xSaved').textContent = 'Not saved: storage full. Export your work.'; }; tx.oncomplete = function () { $('xSaved').textContent = 'Saved on this device ✓'; }; fn(tx.objectStore('t')); } catch (e) { $('xSaved').textContent = 'Autosave unavailable'; } }
-  function save(t) { $('xSaved').textContent = ''; clearTimeout(saveTimers[t.id]); saveTimers[t.id] = setTimeout(function () { if (tabs.indexOf(t) >= 0) store(function (s) { s.put({ id: t.id, name: t.name, ch: t.ch, sr: t.sr }); }); }, 800); }
+  function save(t) { saveOrder(); $('xSaved').textContent = ''; clearTimeout(saveTimers[t.id]); saveTimers[t.id] = setTimeout(function () { if (tabs.indexOf(t) >= 0) store(function (s) { s.put({ id: t.id, name: t.name, ch: t.ch, sr: t.sr }); }); }, 800); }
   try {
     var req = indexedDB.open('nxCrop', 1);
     req.onupgradeneeded = function () { req.result.createObjectStore('t', { keyPath: 'id' }); };
@@ -1207,6 +1275,10 @@ var CROP = (function () {
           tabs.push({ id: r.id, name: r.name, ch: r.ch, sr: r.sr, sel: null, pos: 0, start: 0, spp: 0, undo: [], redo: [], ver: 0, silences: [] });
           uid = Math.max(uid, r.id);
         });
+        try {
+          var o = JSON.parse(localStorage.getItem('nxCropOrder')) || [], on = T(), rank = function (u) { var i = o.indexOf(u.id); return i < 0 ? o.length : i; };
+          tabs.sort(function (a, b) { return rank(a) - rank(b); }); if (on) cur = tabs.indexOf(on);
+        } catch (e) {}
         if (cur < 0 && tabs.length) { cur = tabs.length - 1; fit(); }
         refresh();
       };
@@ -1258,6 +1330,7 @@ var CROP = (function () {
     if (b.dataset.t) {
       tool = tool === b.dataset.t ? 'select' : b.dataset.t;
       Array.prototype.forEach.call(this.querySelectorAll('[data-t]'), function (x) { x.classList.toggle('on', x.dataset.t === tool); });
+      if (tool === 'move') say('Move: drag a track up or down to reorder it, left or right to change its timing.');
       if (tool === 'brush') say(fxOn().length ? 'Effect brush: drag over the part to change.' : 'Effect brush: switch on effects on the right, then drag over a part.');
       draw();
     } else if (b.dataset.a) ACT[b.dataset.a]();
