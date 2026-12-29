@@ -35,20 +35,6 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 @media(max-width:700px){#xTools{width:auto!important}#crop::before{display:none}}
 @media(max-height:500px){#crop::before{display:none}}
 </style>
-<style>
-#xWrap{border-color:#ff2d60!important;box-shadow:0 0 6px #ff2d60,0 0 18px #ff2d6088,inset 0 0 22px #ff2d6033}
-#xWave{filter:drop-shadow(0 0 3px #ff2d60)}
-#xTools,#xFx{border-color:#ff2d6099!important;box-shadow:0 0 10px #ff2d6066,inset 0 0 14px #ff2d6022}
-#crop button,#crop label.b,#crop select{border-color:#ff2d6077!important;text-shadow:0 0 6px #ff6b90}
-#crop #xTools button{border-color:transparent!important}#crop #xTools button:hover{border-color:#ff2d60!important}
-#crop button:hover:not(:disabled),#crop label.b:hover,#crop button.on,#xTabs button.on{box-shadow:0 0 8px #ff2d60,0 0 18px #ff2d6099!important}
-#xTime{color:#ffe3ea;text-shadow:0 0 6px #ff2d60,0 0 16px #ff2d60;border-color:#ff2d60!important;box-shadow:0 0 10px #ff2d6088}
-#xExport{box-shadow:0 0 10px #ff2d60!important}
-#crop input[type=range]{filter:drop-shadow(0 0 4px #ff2d60)}
-@keyframes neon{50%{box-shadow:0 0 18px #ff2d60,0 0 34px #ff2d6099}}
-#xRec{animation:neon 2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){#xRec{animation:none}}
-</style>
 <div id="crop" hidden>
 <div class="bar"><button id="xRec" >● Record</button><button id="xPlay" aria-label="Play or pause">▶</button><button id="xStop" aria-label="Stop">■</button><button id="xRew" >⏪</button><button id="xFwd" >⏩</button><button id="xLoop" >Loop</button><span id="xTime">00:00.000</span><button id="xUndo" >↶ Undo</button><button id="xRedo" >↷ Redo</button><button id="xIn" >Zoom +</button><button id="xOut" >Zoom −</button><button id="xFit" >Fit</button><button id="xZSel" >Zoom selection</button><button id="xMax" >Full space</button><button id="xExport" >Export</button></div>
 <div class="bar"><label class="b">Open file<input id="xOpen" type="file" accept="audio/*" multiple hidden></label><label class="b">Backing track<input id="xMusic" type="file" accept="audio/*" hidden></label><button id="xNoMusic" hidden>✕</button><button id="xAll">Edit all tracks</button><button id="xTog" class="on">Play together</button><button id="xMute">Mute track</button><button id="xTakes" >Synth/piano takes</button><button id="xMic" >Mic setup</button><button id="xTogT" >Tools</button><button id="xTogF" >Effects</button><button id="xTogB" >Details</button><div id="xMeter"><i></i></div><span id="xNote">—</span><div id="xCents"><i></i></div></div>
