@@ -19,9 +19,8 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 @media(max-width:700px){#crop .mid{flex-direction:column}#xTools{width:auto;flex-direction:row;order:2}#xFx{position:absolute;right:0;top:0;bottom:44px;z-index:5}}
 @media(max-height:500px){#xLow{display:none}body:has(#crop:not([hidden])) nav{padding:2px}#crop button{padding:3px 7px}}
 </style>
-<style>#xTools [data-t=select]::before{content:"⬚"}#xTools [data-a=trim]::before{content:"✂"}#xTools [data-a=cut]::before{content:"✄"}#xTools [data-a=copy]::before{content:"⧉"}#xTools [data-a=paste]::before{content:"📋"}#xTools [data-a=del]::before{content:"🗑"}#xTools [data-a=split]::before{content:"⫼"}#xTools [data-a=dup]::before{content:"❐"}#xTools [data-a=merge]::before{content:"🔗"}#xTools [data-a=mute]::before{content:"🔇"}#xTools [data-a=gap]::before{content:"⇿"}#xTools [data-a=fadeIn]::before{content:"◢"}#xTools [data-a=fadeOut]::before{content:"◣"}#xTools [data-a=volume]::before{content:"🔊"}#xTools [data-a=normalize]::before{content:"⚖"}#xTools [data-a=noise]::before{content:"🧹"}#xTools [data-a=silence]::before{content:"🔍"}#xTools [data-a=tune]::before{content:"🎯"}#xTools [data-a=pitch]::before{content:"♫"}#xTools [data-a=speed]::before{content:"⏱"}#xTools [data-a=reverse]::before{content:"⇄"}#xTools [data-t=brush]::before{content:"🪄"}#xTools [data-a=convert]::before{content:"🔄"}
+<style>#xTools [data-a=fitlen]::before{content:"📏"}#xTools [data-t=select]::before{content:"⬚"}#xTools [data-a=trim]::before{content:"✂"}#xTools [data-a=cut]::before{content:"✄"}#xTools [data-a=copy]::before{content:"⧉"}#xTools [data-a=paste]::before{content:"📋"}#xTools [data-a=del]::before{content:"🗑"}#xTools [data-a=split]::before{content:"⫼"}#xTools [data-a=dup]::before{content:"❐"}#xTools [data-a=merge]::before{content:"🔗"}#xTools [data-a=mute]::before{content:"🔇"}#xTools [data-a=gap]::before{content:"⇿"}#xTools [data-a=fadeIn]::before{content:"◢"}#xTools [data-a=fadeOut]::before{content:"◣"}#xTools [data-a=volume]::before{content:"🔊"}#xTools [data-a=normalize]::before{content:"⚖"}#xTools [data-a=noise]::before{content:"🧹"}#xTools [data-a=silence]::before{content:"🔍"}#xTools [data-a=tune]::before{content:"🎯"}#xTools [data-a=pitch]::before{content:"♫"}#xTools [data-a=speed]::before{content:"⏱"}#xTools [data-a=reverse]::before{content:"⇄"}#xTools [data-t=brush]::before{content:"🪄"}#xTools [data-a=convert]::before{content:"🔄"}
 #crop{background:radial-gradient(circle at 0 100%,#3a0a18,#0c0b10 45%)}
-#crop::before{content:"▮▯▮  Audio Studio Pro";font:600 17px Georgia,serif;color:#fb3b5c;padding:5px 12px;border-bottom:1px solid #2b2a33;background:#09080c}
 #crop button,#crop label.b,#crop select{background:linear-gradient(#23232b,#141419);border-color:#34343f;border-radius:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 #crop button:hover:not(:disabled),#crop label.b:hover{border-color:#fb3b5c;box-shadow:0 0 10px #fb3b5c55}
 #crop button.on,#xExport,#xTabs button.on{background:linear-gradient(#b51d3c,#5e0b1d)!important;border-color:#fb3b5c!important;color:#fff}
@@ -36,10 +35,24 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 @media(max-width:700px){#xTools{width:auto!important}#crop::before{display:none}}
 @media(max-height:500px){#crop::before{display:none}}
 </style>
+<style>
+#xWrap{border-color:#ff2d60!important;box-shadow:0 0 6px #ff2d60,0 0 18px #ff2d6088,inset 0 0 22px #ff2d6033}
+#xWave{filter:drop-shadow(0 0 3px #ff2d60)}
+#xTools,#xFx{border-color:#ff2d6099!important;box-shadow:0 0 10px #ff2d6066,inset 0 0 14px #ff2d6022}
+#crop button,#crop label.b,#crop select{border-color:#ff2d6077!important;text-shadow:0 0 6px #ff6b90}
+#crop #xTools button{border-color:transparent!important}#crop #xTools button:hover{border-color:#ff2d60!important}
+#crop button:hover:not(:disabled),#crop label.b:hover,#crop button.on,#xTabs button.on{box-shadow:0 0 8px #ff2d60,0 0 18px #ff2d6099!important}
+#xTime{color:#ffe3ea;text-shadow:0 0 6px #ff2d60,0 0 16px #ff2d60;border-color:#ff2d60!important;box-shadow:0 0 10px #ff2d6088}
+#xExport{box-shadow:0 0 10px #ff2d60!important}
+#crop input[type=range]{filter:drop-shadow(0 0 4px #ff2d60)}
+@keyframes neon{50%{box-shadow:0 0 18px #ff2d60,0 0 34px #ff2d6099}}
+#xRec{animation:neon 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#xRec{animation:none}}
+</style>
 <div id="crop" hidden>
 <div class="bar"><button id="xRec" >● Record</button><button id="xPlay" aria-label="Play or pause">▶</button><button id="xStop" aria-label="Stop">■</button><button id="xRew" >⏪</button><button id="xFwd" >⏩</button><button id="xLoop" >Loop</button><span id="xTime">00:00.000</span><button id="xUndo" >↶ Undo</button><button id="xRedo" >↷ Redo</button><button id="xIn" >Zoom +</button><button id="xOut" >Zoom −</button><button id="xFit" >Fit</button><button id="xZSel" >Zoom selection</button><button id="xMax" >Full space</button><button id="xExport" >Export</button></div>
 <div class="bar"><label class="b">Open file<input id="xOpen" type="file" accept="audio/*" multiple hidden></label><label class="b">Backing track<input id="xMusic" type="file" accept="audio/*" hidden></label><button id="xNoMusic" hidden>✕</button><button id="xAll">Edit all tracks</button><button id="xTog" class="on">Play together</button><button id="xMute">Mute track</button><button id="xTakes" >Synth/piano takes</button><button id="xMic" >Mic setup</button><button id="xTogT" >Tools</button><button id="xTogF" >Effects</button><button id="xTogB" >Details</button><div id="xMeter"><i></i></div><span id="xNote">—</span><div id="xCents"><i></i></div></div>
-<div class="mid"><div id="xTools"><button data-t="select">Select</button><button data-a="trim">Crop</button><button data-a="cut">Cut</button><button data-a="copy">Copy</button><button data-a="paste">Paste</button><button data-a="del">Delete</button><button data-a="split">Split</button><button data-a="dup">Duplicate</button><button data-a="merge">Merge</button><button data-a="mute">Silence</button><button data-a="gap">Add gap</button><button data-a="fadeIn">Fade in</button><button data-a="fadeOut">Fade out</button><button data-a="volume">Volume</button><button data-a="normalize">Normalize</button><button data-a="noise">Noise clean</button><button data-a="silence">Find silence</button><button data-a="tune">Auto-tune</button><button data-a="pitch">Pitch</button><button data-a="speed">Speed</button><button data-a="reverse">Reverse</button><button data-t="brush">FX brush</button><button data-a="convert">Convert</button></div>
+<div class="mid"><div id="xTools"><button data-t="select">Select</button><button data-a="trim">Crop</button><button data-a="cut">Cut</button><button data-a="copy">Copy</button><button data-a="paste">Paste</button><button data-a="del">Delete</button><button data-a="split">Split</button><button data-a="dup">Duplicate</button><button data-a="merge">Merge</button><button data-a="mute">Silence</button><button data-a="gap">Add gap</button><button data-a="fadeIn">Fade in</button><button data-a="fadeOut">Fade out</button><button data-a="volume">Volume</button><button data-a="normalize">Normalize</button><button data-a="noise">Noise clean</button><button data-a="silence">Find silence</button><button data-a="tune">Auto-tune</button><button data-a="pitch">Pitch</button><button data-a="speed">Speed</button><button data-a="fitlen">Fit length</button><button data-a="reverse">Reverse</button><button data-t="brush">FX brush</button><button data-a="convert">Convert</button></div>
 <div class="center"><div class="bar" id="xTabs"></div><div id="xWrap"><canvas id="xWave"></canvas><div id="xEmpty">Press Record to sing, or Open file.<br>Drag to select, then Crop.</div></div><input id="xScroll" type="range" min="0" max="1000" aria-label="Scroll">
 <div id="xLow" hidden><div class="bar">Start <input class="t" id="xS" type="text">End <input class="t" id="xE" type="text">Length <input class="t" id="xL" type="text" readonly></div><canvas id="xSpec"></canvas></div></div>
 <div id="xFx"><button id="xApply" class="full">Apply effects to selection</button><div id="xRack"></div><div id="xMix"></div></div></div>
@@ -592,6 +605,10 @@ var CROP = (function () {
       if (f.options) { i = document.createElement('select'); f.options.forEach(function (o) { i.add(new Option(o[1], o[0])); }); i.value = f.v; }
       else { i = document.createElement('input'); i.type = f.type || 'number'; if (f.type === 'checkbox') i.checked = f.v; else { i.value = f.v; if (f.step) i.step = f.step; if (f.min != null) i.min = f.min; if (f.max != null) i.max = f.max; } }
       i.dataset.k = f.k; inputs[f.k] = i; row.appendChild(i); box.appendChild(row);
+      if (i.type === 'number' && f.min != null && f.max != null) {
+        var sl = document.createElement('input'); sl.type = 'range'; sl.min = f.min; sl.max = f.max; sl.step = f.step || 1; sl.value = f.v; sl.style.width = '100%'; sl.setAttribute('aria-label', f.n);
+        sl.oninput = function () { i.value = sl.value; }; i.oninput = function () { sl.value = i.value; }; box.appendChild(sl);
+      }
     });
     var end = document.createElement('div'); end.className = 'end';
     var no = document.createElement('button'); no.textContent = 'Cancel'; no.onclick = function () { d.hidden = true; };
@@ -653,7 +670,7 @@ var CROP = (function () {
     },
     fadeIn: function () { process('Fade in', function (p) { return DSP.fade(p, 'in'); }, true); },
     fadeOut: function () { process('Fade out', function (p) { return DSP.fade(p, 'out'); }, true); },
-    volume: function () { if (!need()) return; dialog('Volume', [{ k: 'db', n: 'Change (dB)', v: 3, step: 0.5, min: -60, max: 36 }], function (v) { process('Volume', function (p) { return DSP.gain(p, v.db); }); }, '+6 dB is about twice as loud in level, -6 dB half. Works on the selection, or everything.'); },
+    volume: function () { if (!need()) return; dialog('Volume', [{ k: 'db', n: '− quieter / + louder (dB)', v: -6, step: 0.5, min: -30, max: 24 }], function (v) { process('Volume', function (p) { return DSP.gain(p, v.db); }); }, '+6 dB is about twice as loud in level, -6 dB half. Works on the selection, or everything.'); },
     normalize: function () { process('Normalize', function (p) { return DSP.normalize(p, -1); }); },
     reverse: function () { process('Reverse', DSP.reverse); },
     noise: function () {
@@ -665,7 +682,7 @@ var CROP = (function () {
     },
     silence: function () {
       var t = need(); if (!t) return;
-      dialog('Silence detect', [{ k: 'db', n: 'Quieter than (dB)', v: -40 }, { k: 'min', n: 'For at least (s)', v: 0.6, step: 0.1 },
+      dialog('Silence detect', [{ k: 'db', n: 'Quieter than (dB)', v: -40, min: -70, max: -10 }, { k: 'min', n: 'For at least (s)', v: 0.6, step: 0.1, min: 0.1, max: 5 },
         { k: 'act', n: 'Action', v: 'mark', options: [['mark', 'Only mark them'], ['short', 'Shorten to the gap below'], ['ends', 'Trim start and end only']] },
         { k: 'gap', n: 'Gap to keep (s)', v: 0.3, step: 0.1, min: 0 }], function (v) {
         var s = DSP.findSilences(t.ch, t.sr, v.db, v.min);
@@ -693,7 +710,15 @@ var CROP = (function () {
     },
     pitch: function () { if (!need()) return; dialog('Pitch change', [{ k: 's', n: 'Semitones', v: 1, step: 0.5, min: -12, max: 12 }], function (v) { var s = Math.max(-12, Math.min(12, v.s)); process('Pitch change', function (p, sr) { return DSP.pitchShift(p, sr, s); }); }, 'Changes the key without changing the speed.'); },
     speed: function () { if (!need()) return; dialog('Speed change', [{ k: 'p', n: 'Speed (%)', v: 100, min: 50, max: 200 }], function (v) { var s = Math.max(50, Math.min(200, v.p)) / 100; process('Speed change', function (p, sr) { return DSP.stretch(p, sr, 1 / s); }); }, 'Changes the tempo without changing the key.'); },
-    convert: function () { exportDialog(); }
+    convert: function () { exportDialog(); },
+    fitlen: function () {
+      var t = need(); if (!t) return; var others = tabs.filter(function (x) { return x !== t && len(x); });
+      if (!others.length) { say('Open the song too, then tap your voice track and use Fit length.'); return; }
+      dialog('Fit length to another track', [{ k: 'id', n: 'Match', v: others[0].id, options: others.map(function (x) { return [x.id, x.name]; }) }], function (v) {
+        var o = others.filter(function (x) { return x.id == v.id; })[0], want = (o.ch[0].length / o.sr) / (len(t) / t.sr), r = Math.max(0.5, Math.min(2, want));
+        work('Fitting length', function () { commit(t, DSP.stretch(t.ch, t.sr, r), null, 0); say(r === want ? 'Length now matches ' + o.name : 'Changed as far as allowed (half to double)'); });
+      }, 'Changes the speed of the selected track so both are the same length. The key stays the same.');
+    }
   };
 
   /* ---- export ---- */
@@ -921,14 +946,14 @@ var CROP = (function () {
   function size() {
     var b = $('xWrap').getBoundingClientRect(), d = window.devicePixelRatio || 1;
     if (!b.width) return;
-    W = b.width; H = b.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
+    var resized = Math.abs(b.width - W) > 1; W = b.width; H = b.height; if (resized) fit(); cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0);
     var s = $('xSpec'); s.width = s.clientWidth || 300; s.height = 68;
     if (T()) clampView(T()); draw(); spectrum();
   }
   function fit() { var t = T(); if (t) { t.start = 0; t.spp = 0; clampView(t); } }
   function clampView(t) {
     var w = W || 800, max = Math.max(longest(t) / w, 0.05);
-    if (!t.spp || t.spp > max) t.spp = max;
+    if (!t.spp) t.spp = max; else t.spp = Math.min(t.spp, max * 4);
     t.spp = Math.max(t.spp, 0.05);
     t.start = Math.max(0, Math.min(t.start, longest(t) - w * t.spp));
   }
@@ -947,7 +972,7 @@ var CROP = (function () {
   }
   function X(t, s) { return (s - t.start) / t.spp; }
   function lane(t, top, h) {
-    var mid = top + h / 2, amp = h / 2 * 0.9, n = t.ch[0].length;
+    var mid = top + h / 2, amp = h / 2 * 0.9 * Math.min(1.5, MIX.voice * MIX.master), n = t.ch[0].length;
     g.fillStyle = '#f43f5e';
     for (var x = 0; x < W; x++) {
       var a = Math.floor(t.start + x * t.spp), e = Math.min(n, Math.floor(t.start + (x + 1) * t.spp) + 1), mn = 0, mx = 0, j;
@@ -1180,7 +1205,7 @@ var CROP = (function () {
     var d = document.createElement('div');
     d.innerHTML = '<input type="range" min="0" max="' + (m[0] === 'fx' ? 1 : 1.5) + '" step="0.05" aria-label="' + m[1] + ' level"><span>' + m[1] + '</span>';
     var i = d.firstChild; i.value = MIX[m[0]];
-    i.oninput = function () { MIX[m[0]] = +i.value; applyMix(); };
+    i.oninput = function () { MIX[m[0]] = +i.value; applyMix(); draw(); };
     i.onchange = function () { prefs(); if (m[0] === 'fx') fxChanged(); };
     $('xMix').appendChild(d);
   });
