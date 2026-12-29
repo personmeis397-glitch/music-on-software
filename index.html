@@ -397,15 +397,17 @@ for(var at=0;at<n;at+=H){var p=Math.round(at/f),best=p;if(prev>=0){var bs=-1e9;f
 o.forEach(function(d){for(var i=0;i<n;i++)if(w[i]>1e-3)d[i]/=w[i]});return o}
 function pitchShift(c,sr,s){var r=Math.pow(2,s/12);return resample(stretch(c,sr,r),r)}
 function tune(c,sr,o){var m=mono(c),n=m.length,B=256,per=[],rat=[],hz=[],R={soprano:[180,1200],tenor:[100,800],bass:[60,450],inst:[50,1600]}[o.range],th={strict:.1,normal:.15,loose:.25}[o.track];
-for(var i=0;i<n;i+=B)hz.push(detect(m,Math.max(0,i-1024),sr,R[0],R[1],th));
-var cur=0,tg=null,held=0,dt=B/sr*1000;
+var pk=0;for(var u=0;u<n;u++)pk=Math.max(pk,Math.abs(m[u]));var dm=pk>.001?m.map(function(v){return v*.5/pk}):m;
+for(var i=0;i<n;i+=B)hz.push(detect(dm,Math.max(0,i-1024),sr,R[0],R[1],th));
+var cur=0,tg=null,held=0,dt=B/sr*1000,nv=0,sum=0;
 for(var q=0;q<hz.length;q++){var f=hz[q],v=[hz[q-1],f,hz[q+1]].filter(Boolean).sort(function(a,b){return a-b});if(f&&v.length===3)f=v[1];
 if(!f){cur=0;tg=null;held=0;per.push(0);rat.push(1);continue}
 var note=69+12*Math.log2(f/440),near=null;for(var k=Math.floor(note)-12;k<=note+12;k++)if(o.notes.indexOf((k%12+12)%12)>=0&&(near===null||Math.abs(k-note)<Math.abs(near-note)))near=k;
 if(tg===null||Math.abs(near-note)<Math.abs(tg-note)-.15){tg=near;held=0}else held+=dt;
 var err=tg-note;if(o.flex)err*=Math.min(1,Math.abs(err)*100/o.flex);
 var ms=o.retune+(held>150?o.humanize*4*Math.min(1,(held-150)/200):0),a=ms?Math.exp(-dt/ms):0;
-cur=err*o.str+(cur-err*o.str)*a;per.push(sr/f);rat.push(Math.pow(2,cur/12))}
+cur=err*o.str+(cur-err*o.str)*a;per.push(sr/f);rat.push(Math.pow(2,cur/12));nv++;sum+=Math.abs(cur)*100}
+tune.stats={voiced:hz.length?Math.round(100*nv/hz.length):0,cents:nv?Math.round(sum/nv):0};
 var out=silence(n,c.length),w=new F(n),mk=null,nx=null;
 function at(d,p){var k=Math.floor(p),u=d[k]||0;return u+((d[k+1]||0)-u)*(p-k)}
 function next(from,T){var L=Math.round(T),S=Math.max(2,Math.round(T/8)),step=Math.max(1,L/96|0),sc=[],best=0,r0=Math.round(from);
@@ -745,10 +747,19 @@ var CROP = (function () {
         var words = v.custom.trim().toUpperCase().split(/[\s,]+/).filter(Boolean), own = words.map(function (w) { return NOTES.indexOf(w); });
         if (own.indexOf(-1) >= 0) { say('Write notes like C C# D F. Use # for sharps.'); return; }
         var o = { notes: own.length ? own : S[v.scale].map(function (x) { return (x + +v.key) % 12; }), range: v.range, track: v.track, retune: v.retune, humanize: v.humanize, flex: v.flex, str: v.str / 100 };
-        if (v.preset === 'natural') { o.retune = 30; o.humanize = 20; o.flex = 10; o.str = 1; }
-        if (v.preset === 'hard') { o.retune = 0; o.humanize = 0; o.flex = 0; o.str = 1; }
+        var part = !!T().sel && !editAll;
         process('Auto-Tune', function (p, sr) { return DSP.tune(p, sr, o); });
-      }, 'For one voice singing alone, without reverb. Natural and Hard set their own speed, Humanize, Flex and strength. Choose Manual to use yours.');
+        setTimeout(function () {
+          var r = DSP.tune.stats; if (!r) return;
+          say((part ? 'Selected part only. ' : '') + (!r.voiced ? 'No single voice found, so nothing changed. Use a solo voice without music.' : 'Auto-Tune: voice found in ' + r.voiced + '%, average change ' + r.cents + ' cents' + (r.cents < 10 ? ' (too small to hear: already close, or try Hard tune).' : '.')));
+        }, 80);
+      }, 'For one voice singing alone, without reverb. Picking a Sound sets the sliders below.');
+      var q = function (k) { return document.querySelector('[data-k="' + k + '"]'); }, keys = ['retune', 'humanize', 'flex', 'str'];
+      q('preset').onchange = function () {
+        var p = { natural: [30, 20, 10, 100], hard: [0, 0, 0, 100] }[this.value]; if (!p) return;
+        keys.forEach(function (k, i) { var e = q(k); e.value = p[i]; if (e.parentNode.nextSibling) e.parentNode.nextSibling.value = p[i]; });
+      };
+      keys.forEach(function (k) { var e = q(k), manual = function () { q('preset').value = 'manual'; }; e.addEventListener('input', manual); if (e.parentNode.nextSibling) e.parentNode.nextSibling.addEventListener('input', manual); });
     },
     pitch: function () { if (!need()) return; dialog('Pitch change', [{ k: 's', n: 'Semitones', v: 1, step: 0.5, min: -12, max: 12 }], function (v) { var s = Math.max(-12, Math.min(12, v.s)); process('Pitch change', function (p, sr) { return DSP.pitchShift(p, sr, s); }); }, 'Changes the key without changing the speed.'); },
     speed: function () { if (!need()) return; dialog('Speed change', [{ k: 'p', n: 'Speed (%)', v: 100, min: 50, max: 200 }], function (v) { var s = Math.max(50, Math.min(200, v.p)) / 100; process('Speed change', function (p, sr) { return DSP.stretch(p, sr, 1 / s); }); }, 'Changes the tempo without changing the key.'); },
