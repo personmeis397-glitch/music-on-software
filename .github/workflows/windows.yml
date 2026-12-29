@@ -1,0 +1,56 @@
+name: Build Windows
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare app
+        shell: bash
+        run: |
+          mkdir -p pc/app
+          cp index.html pc/app/
+          cp *.png pc/app/
+          cat > pc/package.json <<'EOF'
+          {
+            "name": "c-next",
+            "version": "1.0.0",
+            "main": "main.js",
+            "devDependencies": { "electron": "^37.0.0", "electron-builder": "^26.0.0" },
+            "build": {
+              "appId": "com.cnext.app",
+              "productName": "C-Next",
+              "files": ["main.js", "app/**/*"],
+              "win": { "target": "portable", "icon": "icon.png", "artifactName": "C-Next.exe" }
+            }
+          }
+          EOF
+          cat > pc/main.js <<'EOF'
+          const { app, BrowserWindow } = require('electron');
+          const path = require('path');
+          app.whenReady().then(() => {
+            const win = new BrowserWindow({ width: 1200, height: 800, autoHideMenuBar: true });
+            win.loadFile(path.join(__dirname, 'app', 'index.html'));
+          });
+          app.on('window-all-closed', () => app.quit());
+          EOF
+      - name: Make icon
+        run: |
+          Add-Type -AssemblyName System.Drawing
+          $img = [System.Drawing.Image]::FromFile((Resolve-Path "Glossy Gold Audio C on Burgundy.png"))
+          $icon = New-Object System.Drawing.Bitmap($img, 512, 512)
+          $icon.Save("$PWD\pc\icon.png")
+      - name: Build exe
+        working-directory: pc
+        run: |
+          npm install
+          npx electron-builder --win --publish never
+      - name: Put exe in Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "windows-v${{ github.run_number }}" pc/dist/C-Next.exe --title "C-Next for Windows"
