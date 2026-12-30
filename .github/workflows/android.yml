@@ -1,16 +1,13 @@
-name: Build Android app
+name: Build Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [index.html, icon.png, .github/workflows/android.yml]
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,51 +21,42 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Wrap index.html in an Android project
+      - name: Create the Android project from index.html
         run: |
-          mkdir -p app/www
-          cp index.html app/www/
-          cd app
+          mkdir -p www assets
+          cp index.html www/
+          cp "Glossy Gold Audio C on Burgundy.png" assets/logo.png
           npm init -y
           npm install @capacitor/core@8 @capacitor/android@8
           npm install -D @capacitor/cli@8 @capacitor/assets
-          npx cap init "C-Next" io.github.personmeis397glitch.cnext --web-dir www
+          npx cap init "C-Next" "com.personmeis397.cnext" --web-dir www
           npx cap add android
-          if [ -f ../icon.png ]; then
-            mkdir assets
-            cp ../icon.png assets/logo.png
-            npx capacitor-assets generate --android
-          fi
+          npx capacitor-assets generate --android
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
           sed -i "s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
 
-      - name: Build release files
+      - name: Build APK and AAB
         run: |
-          cd app/android
+          cd android
           chmod +x gradlew
           ./gradlew assembleRelease bundleRelease
 
       - name: Sign
         env:
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > cnext.jks
-          mkdir release
-          OUT=app/android/app/build/outputs
-          TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          $TOOLS/zipalign -p 4 $OUT/apk/release/app-release-unsigned.apk aligned.apk
-          $TOOLS/apksigner sign --ks cnext.jks --ks-key-alias cnext --ks-pass env:KEY_PASSWORD --out release/C-Next.apk aligned.apk
-          jarsigner -keystore cnext.jks -storepass:env KEY_PASSWORD -signedjar release/C-Next.aab $OUT/bundle/release/app-release.aab cnext
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$TOOLS/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$TOOLS/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias cnext \
+            --ks-pass env:KEYSTORE_PASSWORD --out C-Next.apk aligned.apk
+          jarsigner -keystore "$RUNNER_TEMP/release.jks" -storepass:env KEYSTORE_PASSWORD \
+            -signedjar C-Next.aab android/app/build/outputs/bundle/release/app-release.aab cnext
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: C-Next-release
-          path: |
-            release/C-Next.apk
-            release/C-Next.aab
-
-      - name: Publish to Releases
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "android-v1.0.${{ github.run_number }}" release/C-Next.apk --title "C-Next for Android 1.0.${{ github.run_number }}" --notes "C-Next Android app" --target "$GITHUB_SHA"
+        run: |
+          gh release create "android-v${{ github.run_number }}" C-Next.apk C-Next.aab \
+            --title "C-Next for Android" --notes "Android build ${{ github.run_number }}" --latest=false
