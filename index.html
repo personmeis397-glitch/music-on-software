@@ -19,7 +19,7 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 @media(max-width:700px){#crop .mid{flex-direction:column}#xTools{width:auto;flex-direction:row;order:2}#xFx{position:absolute;right:0;top:0;bottom:44px;z-index:5}}
 @media(max-height:500px){#xLow{display:none}body:has(#crop:not([hidden])) nav{padding:2px}#crop button{padding:3px 7px}}
 </style>
-<style>#xTools [data-a=fitlen]::before{content:"📏"}#xTools [data-t=select]::before{content:"⬚"}#xTools [data-t=move]::before{content:"✥"}#xTools [data-a=trim]::before{content:"✂"}#xTools [data-a=cut]::before{content:"✄"}#xTools [data-a=copy]::before{content:"⧉"}#xTools [data-a=paste]::before{content:"📋"}#xTools [data-a=del]::before{content:"🗑"}#xTools [data-a=split]::before{content:"⫼"}#xTools [data-a=dup]::before{content:"❐"}#xTools [data-a=merge]::before{content:"🔗"}#xTools [data-a=mute]::before{content:"🔇"}#xTools [data-a=gap]::before{content:"⇿"}#xTools [data-a=fadeIn]::before{content:"◢"}#xTools [data-a=fadeOut]::before{content:"◣"}#xTools [data-a=volume]::before{content:"🔊"}#xTools [data-a=normalize]::before{content:"⚖"}#xTools [data-a=noise]::before{content:"🧹"}#xTools [data-a=silence]::before{content:"🔍"}#xTools [data-a=tune]::before{content:"🎯"}#xTools [data-a=pitch]::before{content:"♫"}#xTools [data-a=speed]::before{content:"⏱"}#xTools [data-a=reverse]::before{content:"⇄"}#xTools [data-t=brush]::before{content:"🪄"}#xTools [data-a=convert]::before{content:"🔄"}
+<style>#xTools [data-a=keep]::before{content:"⊡"}#xTools [data-a=fitlen]::before{content:"📏"}#xTools [data-t=select]::before{content:"⬚"}#xTools [data-t=move]::before{content:"✥"}#xTools [data-a=trim]::before{content:"✂"}#xTools [data-a=cut]::before{content:"✄"}#xTools [data-a=copy]::before{content:"⧉"}#xTools [data-a=paste]::before{content:"📋"}#xTools [data-a=del]::before{content:"🗑"}#xTools [data-a=split]::before{content:"⫼"}#xTools [data-a=dup]::before{content:"❐"}#xTools [data-a=merge]::before{content:"🔗"}#xTools [data-a=mute]::before{content:"🔇"}#xTools [data-a=gap]::before{content:"⇿"}#xTools [data-a=fadeIn]::before{content:"◢"}#xTools [data-a=fadeOut]::before{content:"◣"}#xTools [data-a=volume]::before{content:"🔊"}#xTools [data-a=normalize]::before{content:"⚖"}#xTools [data-a=noise]::before{content:"🧹"}#xTools [data-a=silence]::before{content:"🔍"}#xTools [data-a=tune]::before{content:"🎯"}#xTools [data-a=pitch]::before{content:"♫"}#xTools [data-a=speed]::before{content:"⏱"}#xTools [data-a=reverse]::before{content:"⇄"}#xTools [data-t=brush]::before{content:"🪄"}#xTools [data-a=convert]::before{content:"🔄"}
 #crop{background:radial-gradient(circle at 0 100%,#3a0a18,#0c0b10 45%)}
 #crop button,#crop label.b,#crop select{background:linear-gradient(#23232b,#141419);border-color:#34343f;border-radius:8px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
 #crop button:hover:not(:disabled),#crop label.b:hover{border-color:#fb3b5c;box-shadow:0 0 10px #fb3b5c55}
@@ -37,9 +37,9 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 @media(max-height:500px){#crop::before{display:none}}
 </style>
 <div id="crop" hidden>
-<div class="bar"><button id="xRec" >● Record</button><button id="xPlay" aria-label="Play or pause">▶</button><button id="xStop" aria-label="Stop">■</button><button id="xRew" >⏪</button><button id="xFwd" >⏩</button><button id="xLoop" >Loop</button><span id="xTime">00:00.000</span><button id="xUndo" >↶ Undo</button><button id="xRedo" >↷ Redo</button><button id="xIn" >Zoom +</button><button id="xOut" >Zoom −</button><button id="xFit" >Fit</button><button id="xZSel" >Zoom selection</button><button id="xMax" >Full space</button><button id="xExport" >Export</button></div>
+<div class="bar"><button id="xRec" >● Record</button><button id="xPause" hidden>❚❚ Pause take</button><button id="xPlay" aria-label="Play or pause">▶</button><button id="xStop" aria-label="Stop">■</button><button id="xRew" >⏪</button><button id="xFwd" >⏩</button><button id="xLoop" >Loop</button><span id="xTime">00:00.000</span><button id="xUndo" >↶ Undo</button><button id="xRedo" >↷ Redo</button><button id="xIn" >Zoom +</button><button id="xOut" >Zoom −</button><button id="xFit" >Fit</button><button id="xZSel" >Zoom selection</button><button id="xMax" >Full space</button><button id="xExport" >Export</button></div>
 <div class="bar"><label class="b">Open file<input id="xOpen" type="file" accept="audio/*" multiple hidden></label><label class="b">Backing track<input id="xMusic" type="file" accept="audio/*" hidden></label><button id="xNoMusic" hidden>✕</button><button id="xAll">Edit all tracks</button><button id="xTog" class="on">Play together</button><button id="xMute">Mute track</button><button id="xTakes" >Synth/piano takes</button><button id="xMic" >Mic setup</button><button id="xTogT" >Tools</button><button id="xTogF" >Effects</button><button id="xTogB" >Details</button><div id="xMeter"><i></i></div><span id="xNote">—</span><div id="xCents"><i></i></div></div>
-<div class="mid"><div id="xTools"><button data-t="select">Select</button><button data-t="move">Move</button><button data-a="trim">Crop</button><button data-a="cut">Cut</button><button data-a="copy">Copy</button><button data-a="paste">Paste</button><button data-a="del">Delete</button><button data-a="split">Split</button><button data-a="dup">Duplicate</button><button data-a="merge">Merge</button><button data-a="mute">Silence</button><button data-a="gap">Add gap</button><button data-a="fadeIn">Fade in</button><button data-a="fadeOut">Fade out</button><button data-a="volume">Volume</button><button data-a="normalize">Normalize</button><button data-a="noise">Noise clean</button><button data-a="silence">Find silence</button><button data-a="tune">Auto-tune</button><button data-a="pitch">Pitch</button><button data-a="speed">Speed</button><button data-a="fitlen">Fit length</button><button data-a="reverse">Reverse</button><button data-t="brush">FX brush</button><button data-a="convert">Convert</button></div>
+<div class="mid"><div id="xTools"><button data-t="select">Select</button><button data-t="move">Move</button><button data-a="trim">Crop</button><button data-a="keep">Keep only</button><button data-a="cut">Cut</button><button data-a="copy">Copy</button><button data-a="paste">Paste</button><button data-a="del">Delete</button><button data-a="split">Split</button><button data-a="dup">Duplicate</button><button data-a="merge">Merge</button><button data-a="mute">Silence</button><button data-a="gap">Add gap</button><button data-a="fadeIn">Fade in</button><button data-a="fadeOut">Fade out</button><button data-a="volume">Volume</button><button data-a="normalize">Normalize</button><button data-a="noise">Noise clean</button><button data-a="silence">Find silence</button><button data-a="tune">Auto-tune</button><button data-a="pitch">Pitch</button><button data-a="speed">Speed</button><button data-a="fitlen">Fit length</button><button data-a="reverse">Reverse</button><button data-t="brush">FX brush</button><button data-a="convert">Convert</button></div>
 <div class="center"><div class="bar" id="xTabs"></div><div id="xWrap"><canvas id="xWave"></canvas><div id="xEmpty">Press Record to sing, or Open file.<br>Drag to select, then Crop.</div></div><input id="xScroll" type="range" min="0" max="1000" aria-label="Scroll">
 <div id="xLow" hidden><div class="bar">Start <input class="t" id="xS" type="text">End <input class="t" id="xE" type="text">Length <input class="t" id="xL" type="text" readonly></div><canvas id="xSpec"></canvas></div></div>
 <div id="xFx"><button id="xApply" class="full">Apply effects to selection</button><div id="xRack"></div><div id="xMix"></div></div></div>
@@ -389,16 +389,17 @@ if(!prof){var x=mono(c),q=[];for(var a=0;a+N<=x.length;a+=N){var e=0;for(var i=a
 var w=new F(N);for(i=0;i<N;i++)w[i]=.5-.5*Math.cos(2*P*i/N);
 return map(c,function(x){var o=new F(x.length),last=new F(N).fill(1),re=new F(N),im=new F(N);for(var a=-N+H;a<x.length;a+=H){for(var i=0;i<N;i++){re[i]=(x[a+i]||0)*w[i];im[i]=0}fft(re,im);for(i=0;i<N;i++){var m=Math.hypot(re[i],im[i])+1e-9,g=Math.max(floor,1-1.8*prof[i]/m);g=last[i]=Math.max(g,last[i]*.6);re[i]*=g;im[i]*=-g}fft(re,im);for(i=0;i<N;i++)if(a+i>=0&&a+i<x.length)o[a+i]+=re[i]/N*w[i]/1.5}return o})}
 function findSilences(c,sr,db,min){var x=mono(c),B=Math.round(sr*.01),th=Math.pow(10,db/20),o=[],s=-1;for(var a=0;a<x.length+B;a+=B){var q=a<x.length;if(q)for(var i=a;i<Math.min(x.length,a+B);i++)if(Math.abs(x[i])>th){q=false;break}if(q){if(s<0)s=a}else if(s>=0){var e=Math.min(a,x.length);if(e-s>=min*sr)o.push([s,e]);s=-1}}return o}
-function detect(x,a,sr,fmin,fmax,th){fmin=fmin||70;fmax=fmax||1000;th=th||.15;var st=Math.max(1,sr/(fmax>1000?22050:11025)|0),r=sr/st,N=Math.min(512,(x.length-a)/st/2|0),lo=r/fmax|0,hi=Math.min(N,r/fmin|0),d=[1],sum=0,e=0,i,t;for(i=0;i<N;i++)e+=Math.pow(x[a+i*st]||0,2);if(e/N<1e-4)return 0;
-for(t=1;t<=hi;t++){var s=0;for(i=0;i<N;i++){var v=(x[a+i*st]||0)-(x[a+(i+t)*st]||0);s+=v*v}sum+=s;d[t]=s*t/(sum||1)}
-for(t=Math.max(2,lo);t<hi;t++)if(d[t]<th){while(t+1<hi&&d[t+1]<d[t])t++;var p=d[t-1],n=d[t+1],k=p-2*d[t]+n;return r/(t+(k?(p-n)/(2*k):0))}return 0}
+function detect(x,a,sr,fmin,fmax,th){fmin=fmin||70;fmax=fmax||1000;th=th||.15;var st=Math.max(1,sr/(fmax>1000?22050:11025)|0),r=sr/st,N=Math.min(512,(x.length-a)/st/2|0),lo=r/fmax|0,hi=Math.min(N,r/fmin|0),d=[1],sum=0,e=0,i,t,done=0;
+if(N<1)return 0;var q=new Float64Array(N+hi+1);for(i=0;i<q.length;i++)q[i]=x[a+i*st]||0;for(i=0;i<N;i++)e+=q[i]*q[i];if(e/N<1e-4)return 0;
+function upto(m){while(done<m){done++;var s=0;for(var i=0;i<N;i++){var v=q[i]-q[i+done];s+=v*v}sum+=s;d[done]=s*done/(sum||1)}}
+for(t=Math.max(2,lo);t<hi;t++){upto(t);if(d[t]<th){while(t+1<hi){upto(t+1);if(d[t+1]>=d[t])break;t++}upto(t+1);var p=d[t-1],n=d[t+1],k=p-2*d[t]+n;return r/(t+(k?(p-n)/(2*k):0))}}return 0}
 function stretch(c,sr,f){var N=Math.round(sr*.05),H=N>>1,S=Math.round(sr*.012),n=Math.max(1,Math.round(c[0].length*f)),m=mono(c),o=silence(n,c.length),w=new F(n),prev=-1;
 for(var at=0;at<n;at+=H){var p=Math.round(at/f),best=p;if(prev>=0){var bs=-1e9;for(var k=-S;k<=S;k+=4){var s=0;for(var i=0;i<H;i+=4)s+=(m[p+k+i]||0)*(m[prev+H+i]||0);if(s>bs){bs=s;best=p+k}}}prev=best;for(i=0;i<N&&at+i<n;i++){var h=.5-.5*Math.cos(2*P*(i+.5)/N);w[at+i]+=h;for(var j=0;j<c.length;j++)o[j][at+i]+=(c[j][best+i]||0)*h}}
 o.forEach(function(d){for(var i=0;i<n;i++)if(w[i]>1e-3)d[i]/=w[i]});return o}
 function pitchShift(c,sr,s){var r=Math.pow(2,s/12);return resample(stretch(c,sr,r),r)}
 function tune(c,sr,o){var m=mono(c),n=m.length,B=256,per=[],rat=[],hz=[],R={soprano:[180,1200],tenor:[100,800],bass:[60,450],inst:[50,1600]}[o.range],th={strict:.1,normal:.15,loose:.25}[o.track];
 var pk=0;for(var u=0;u<n;u++)pk=Math.max(pk,Math.abs(m[u]));var dm=pk>.001?m.map(function(v){return v*.5/pk}):m;
-for(var i=0;i<n;i+=B)hz.push(detect(dm,Math.max(0,i-1024),sr,R[0],R[1],th));
+for(var i=0;i<n;i+=B){if(o.progress&&i%(B*256)===0)o.progress(.6*i/n);hz.push(detect(dm,Math.max(0,i-1024),sr,R[0],R[1],th))}
 var cur=0,tg=null,held=0,dt=B/sr*1000,nv=0,sum=0;
 for(var q=0;q<hz.length;q++){var f=hz[q],v=[hz[q-1],f,hz[q+1]].filter(Boolean).sort(function(a,b){return a-b});if(f&&v.length===3)f=v[1];
 if(!f){cur=0;tg=null;held=0;per.push(0);rat.push(1);continue}
@@ -413,7 +414,7 @@ function at(d,p){var k=Math.floor(p),u=d[k]||0;return u+((d[k+1]||0)-u)*(p-k)}
 function next(from,T){var L=Math.round(T),S=Math.max(2,Math.round(T/8)),step=Math.max(1,L/96|0),sc=[],best=0,r0=Math.round(from);
 for(var k=-S;k<=S;k++){var xy=0,yy=1e-9;for(var i=-L;i<L;i+=step){var a=m[r0+i]||0,b=m[r0+L+k+i]||0;xy+=a*b;yy+=b*b}sc.push(xy/Math.sqrt(yy));if(sc[sc.length-1]>sc[best])best=sc.length-1}
 var l=sc[best-1],h=sc[best+1],d=l-2*sc[best]+h,fr=l!==undefined&&h!==undefined&&d?(l-h)/(2*d):0;return from+L+best-S+fr}
-for(var t=0;t<n;){var x=Math.min(per.length-1,t/B|0),T=per[x],v=!!T;
+for(var t=0,shown=0;t<n;){if(o.progress&&t>=shown){o.progress(.6+.4*t/n);shown=t+sr}var x=Math.min(per.length-1,t/B|0),T=per[x],v=!!T;
 if(!v){T=sr*.005;mk=nx=null}else if(mk===null){mk=t;nx=null}else for(var g=0;g<50;g++){if(nx===null)nx=next(mk,T);if(nx<=mk||Math.abs(nx-t)>=Math.abs(mk-t))break;mk=nx;nx=null}
 var src=v?mk:t;for(var y=Math.max(0,Math.ceil(t-T));y<t+T&&y<n;y++){var off=y-t,h=.5+.5*Math.cos(P*off/T);w[y]+=h;for(var z=0;z<c.length;z++)out[z][y]+=at(c[z],src+off)*h}t+=T/rat[x]}
 out.forEach(function(d,z){for(var i=0;i<n;i++)d[i]=w[i]>.05?d[i]/w[i]:c[z][i]});return out}
@@ -424,7 +425,7 @@ return{EQF:EQF,slice:slice,clone:clone,silence:silence,concat:concat,peak:peak,g
 var CROP = (function () {
   var root = document.getElementById('crop'), $ = function (i) { return document.getElementById(i); };
   var cv = $('xWave'), g = cv.getContext('2d');
-  var tabs = [], cur = -1, clip = null, tool = 'select', loop = false, noiseProf = null, music = null;
+  var tabs = [], cur = -1, clip = null, tool = 'select', loop = false, noiseProf = null, noiseVer = 0, music = null;
   var ac = null, master, voiceG, musicG, meterAn, playing = null, rec = null, busy = false, raf = 0;
   var MIC = { device: '', ns: false, echo: false, agc: false, count: true, monitor: false, punch: false, latency: 80, stereo: false };
   var MIX = { music: 0.7, voice: 1, fx: 1, master: 1 };
@@ -515,7 +516,13 @@ var CROP = (function () {
     if (ac.state !== 'running') ac.resume();
     return ac;
   }
-  function applyMix() { if (!ac) return; voiceG.gain.value = MIX.voice; musicG.gain.value = MIX.music; master.gain.value = MIX.master; }
+  function applyMix() { if (!ac) return; [[voiceG, MIX.voice], [musicG, MIX.music], [master, MIX.master]].forEach(function (q) { q[0].gain.setTargetAtTime(q[1], ac.currentTime, 0.015); }); }
+  /* every playback gets its own fader, so starting and stopping never clicks */
+  function fader(dest, when) {
+    var v = ac.createGain(); v.gain.setValueAtTime(0, ac.currentTime); v.gain.setValueAtTime(0, when); v.gain.linearRampToValueAtTime(1, when + 0.005); v.connect(dest);
+    v.off = function () { var n = ac.currentTime; v.gain.cancelScheduledValues(n); v.gain.setValueAtTime(v.gain.value, n); v.gain.linearRampToValueAtTime(0, n + 0.012); return n + 0.015; };
+    return v;
+  }
   function toBuffer(ch, sr) {
     var b = audio().createBuffer(ch.length, Math.max(1, ch[0].length), sr);
     ch.forEach(function (c, i) { b.getChannelData(i).set(c); });
@@ -570,13 +577,32 @@ var CROP = (function () {
       u.ch = s.ch; u.sr = s.sr; u.sel = s.sel; u.pos = s.pos; swapMade(u, s.made, from === 'undo'); changed(u);
     }); say(from === 'undo' ? 'Undone' : 'Redone');
   }
+  /* short ramps at the edges of an edit, so that cuts do not click */
+  function declick(orig, part, sr, left, right) {
+    var L = part[0].length, n = Math.min(Math.round(sr * 0.005), L >> 1);
+    if (L !== orig[0].length) return part;
+    part.forEach(function (d, c) {
+      var o = orig[Math.min(c, orig.length - 1)];
+      for (var i = 0; i < n; i++) { var w = i / n, j = L - 1 - i; if (left) d[i] = o[i] * (1 - w) + d[i] * w; if (right) d[j] = o[j] * (1 - w) + d[j] * w; }
+    });
+    return part;
+  }
+  function join(parts, sr) {          // parts must be fresh copies
+    var list = parts.filter(function (p) { return p[0].length; });
+    list.forEach(function (p, k) {
+      var L = p[0].length, n = Math.min(Math.round(sr * 0.003), L >> 1);
+      p.forEach(function (d) { for (var i = 0; i < n; i++) { if (k > 0) d[i] *= i / n; if (k < list.length - 1) d[L - 1 - i] *= i / n; } });
+    });
+    return list.length ? DSP.concat(list) : parts[0];
+  }
   /* replace the selection (or everything) with fn(part) */
-  function process(label, fn, needsSel) {
+  function process(label, fn, needsSel, hardEdges) {
+    function run(u, a, b) { var src = DSP.slice(u.ch, a, b), part = fn(src, u.sr); return hardEdges ? part : declick(src, part, u.sr, a > 0, b < len(u)); }
     var t = needsSel ? needSel() : need(); if (!t) return;
-    if (editAll) { work(label, function () { every(function (u, a, b) { var part = fn(DSP.slice(u.ch, a, b), u.sr); commit(u, DSP.concat([DSP.slice(u.ch, 0, a), part, DSP.slice(u.ch, b, len(u))]), null); }); say(label + ' done on all tracks'); }); return; }
+    if (editAll) { work(label, function () { every(function (u, a, b) { var part = run(u, a, b); commit(u, DSP.concat([DSP.slice(u.ch, 0, a), part, DSP.slice(u.ch, b, len(u))]), null); }); say(label + ' done on all tracks'); }); return; }
     var r = range(t), a = r[0], b = r[1], n = len(t);
     work(label, function () {
-      var part = fn(DSP.slice(t.ch, a, b), t.sr);
+      var part = run(t, a, b);
       var out = DSP.concat([DSP.slice(t.ch, 0, a), part, DSP.slice(t.ch, b, n)]);
       commit(t, out, t.sel ? [a, a + part[0].length] : null);
       say(label + ' done');
@@ -591,7 +617,7 @@ var CROP = (function () {
   }
   function learnNoise() {
     var t = needSel(); if (!t) return;
-    noiseProf = DSP.noiseProfile(DSP.slice(t.ch, t.sel[0], t.sel[1])); say('Noise sample learned from the selection.');
+    noiseProf = DSP.noiseProfile(DSP.slice(t.ch, t.sel[0], t.sel[1])); noiseVer++; say('Noise sample learned from the selection.');
   }
   function insert(t, at, part, repl) {
     var out = DSP.concat([DSP.slice(t.ch, 0, at), part, DSP.slice(t.ch, at + (repl || 0), len(t))]);
@@ -636,7 +662,15 @@ var CROP = (function () {
     list.forEach(function (x) {
       var u = x.u, quiet = function (n) { return DSP.silence(n, u.ch.length); };
       var top = DSP.concat([DSP.slice(u.ch, 0, x.a), quiet(x.b - x.a), DSP.slice(u.ch, x.b, len(u))]);
-      var made = { id: ++uid, name: u.name + (crop ? ' (cropped part)' : ' (cut part)'), ch: DSP.concat([quiet(x.a), DSP.slice(u.ch, x.a, x.b)]), sr: u.sr, muted: u.muted, sel: null, pos: 0, start: 0, spp: 0, undo: [], redo: [], ver: 0, silences: [] };
+      var part = DSP.slice(u.ch, x.a, x.b), L = x.b - x.a, ramp = Math.min(Math.round(u.sr * 0.003), L >> 1);
+      top.forEach(function (d, c) {
+        for (var i = 0; i < ramp; i++) {
+          var w = i / ramp, j = L - 1 - i;
+          if (x.a > 0) { d[x.a + i] = part[c][i] * (1 - w); part[c][i] *= w; }
+          if (x.b < len(u)) { d[x.a + j] = part[c][j] * (1 - w); part[c][j] *= w; }
+        }
+      });
+      var made = { id: ++uid, name: u.name + (crop ? ' (cropped part)' : ' (cut part)'), ch: DSP.concat([quiet(x.a), part]), sr: u.sr, muted: u.muted, sel: null, pos: 0, start: 0, spp: 0, undo: [], redo: [], ver: 0, silences: [] };
       commit(u, top, null, x.a);
       u.undo[u.undo.length - 1].made = made; tabs.splice(tabs.indexOf(u) + 1, 0, made); save(made);
     });
@@ -656,7 +690,18 @@ var CROP = (function () {
   var NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   var ACT = {
     trim: function () { dropBelow(true); },
-    del: function () { var t = needSel(); if (!t) return; if (editAll) { every(function (u, a, b) { commit(u, DSP.concat([DSP.slice(u.ch, 0, a), DSP.slice(u.ch, b, len(u))]), null, a); }); say('Deleted on all tracks'); return; } var a = t.sel[0]; commit(t, DSP.concat([DSP.slice(t.ch, 0, a), DSP.slice(t.ch, t.sel[1], len(t))]), null, a); say('Deleted'); },
+    del: function () {
+      var t = needSel(); if (!t) return;
+      var cutOut = function (u, a, b) { commit(u, join([DSP.slice(u.ch, 0, a), DSP.slice(u.ch, b, len(u))], u.sr), null, a); };
+      if (editAll) { every(cutOut); say('Deleted on all tracks'); return; }
+      cutOut(t, t.sel[0], t.sel[1]); say('Deleted');
+    },
+    keep: function () {
+      var t = needSel(); if (!t) return;
+      var only = function (u, a, b) { commit(u, DSP.slice(u.ch, a, b), null, 0); };
+      if (editAll) every(only); else only(t, t.sel[0], t.sel[1]);
+      fit(); refresh(); say('Kept only the selected part. Undo brings the rest back.');
+    },
     copy: function () { var t = needSel(); if (!t) return; clip = { ch: DSP.slice(t.ch, t.sel[0], t.sel[1]), sr: t.sr }; say('Copied'); },
     cut: function () { if (!needSel()) return; ACT.copy(); dropBelow(false); },
     paste: function () {
@@ -699,8 +744,8 @@ var CROP = (function () {
       var t = need(); if (!t) return;
       dialog('Insert silence', [{ k: 's', n: 'Seconds', v: 1, step: 0.1, min: 0 }], function (v) { insert(t, t.pos, DSP.silence(Math.round(Math.max(0, v.s) * t.sr), t.ch.length)); });
     },
-    fadeIn: function () { process('Fade in', function (p) { return DSP.fade(p, 'in'); }, true); },
-    fadeOut: function () { process('Fade out', function (p) { return DSP.fade(p, 'out'); }, true); },
+    fadeIn: function () { process('Fade in', function (p) { return DSP.fade(p, 'in'); }, true, true); },
+    fadeOut: function () { process('Fade out', function (p) { return DSP.fade(p, 'out'); }, true, true); },
     volume: function () { if (!need()) return; dialog('Volume', [{ k: 'db', n: '− quieter / + louder (dB)', v: -6, step: 0.5, min: -30, max: 24 }], function (v) { process('Volume', function (p) { return DSP.gain(p, v.db); }); }, '+6 dB is about twice as loud in level, -6 dB half. Works on the selection, or everything.'); },
     normalize: function () { process('Normalize', function (p) { return DSP.normalize(p, -1); }); },
     reverse: function () { process('Reverse', DSP.reverse); },
@@ -725,7 +770,7 @@ var CROP = (function () {
           commit(t, DSP.slice(t.ch, a, b), null, 0);
         } else {
           s.forEach(function (q) { if (q[1] - q[0] <= keep) return; parts.push(DSP.slice(t.ch, last, q[0] + (keep >> 1))); last = q[1] - (keep - (keep >> 1)); });
-          parts.push(DSP.slice(t.ch, last, n)); commit(t, DSP.concat(parts), null, 0);
+          parts.push(DSP.slice(t.ch, last, n)); commit(t, join(parts, t.sr), null, 0);
         }
         fit(); refresh(); say('Silence removed');
       });
@@ -748,12 +793,9 @@ var CROP = (function () {
         var words = v.custom.trim().toUpperCase().split(/[\s,]+/).filter(Boolean), own = words.map(function (w) { return NOTES.indexOf(w); });
         if (own.indexOf(-1) >= 0) { say('Write notes like C C# D F. Use # for sharps.'); return; }
         var o = { notes: own.length ? own : S[v.scale].map(function (x) { return (x + +v.key) % 12; }), range: v.range, track: v.track, retune: v.retune, humanize: v.humanize, flex: v.flex, str: v.str / 100 };
-        var part = !!T().sel && !editAll;
-        process('Auto-Tune', function (p, sr) { return DSP.tune(p, sr, o); });
-        setTimeout(function () {
-          var r = DSP.tune.stats; if (!r) return;
+        autoTune(o, function (r, part) {
           say((part ? 'Selected part only. ' : '') + (!r.voiced ? 'No single voice found, so nothing changed. Use a solo voice without music.' : 'Auto-Tune: voice found in ' + r.voiced + '%, average change ' + r.cents + ' cents' + (r.cents < 10 ? ' (too small to hear: already close, or try Hard tune).' : '.')));
-        }, 80);
+        });
       }, 'For one voice singing alone, without reverb. Picking a Sound sets the sliders below.');
       var q = function (k) { return document.querySelector('[data-k="' + k + '"]'); }, keys = ['retune', 'humanize', 'flex', 'str'];
       q('preset').onchange = function () {
@@ -775,6 +817,32 @@ var CROP = (function () {
     }
   };
 
+  /* Auto-Tune runs in the background, so the page stays usable while it works */
+  function autoTune(o, report) {
+    var t = need(); if (!t) return;
+    var all = editAll, part = !!t.sel && !all;
+    var list = (all ? tabs.slice() : [t]).map(function (u) { var r = all ? span(t, u) : range(t); return { u: u, a: r[0], b: r[1], ver: u.ver }; }).filter(function (x) { return x.b > x.a; });
+    work('Auto-Tune', function () {
+      var results = [];
+      return list.reduce(function (chain, x, i) {            // one track at a time, to save memory
+        return chain.then(function () {
+          return bg({ ch: DSP.slice(x.u.ch, x.a, x.b), sr: x.u.sr, tune: o }, function (p) { say('Auto-Tune ' + Math.round((i * 100 + p) / list.length) + '%'); })
+            .then(function (res) { results[i] = res; });
+        });
+      }, Promise.resolve()).then(function () {
+        grp = ++gid;
+        var changedAny = false;
+        list.forEach(function (x, i) {
+          var u = x.u; if (tabs.indexOf(u) < 0 || u.ver !== x.ver) return;        // closed or edited meanwhile
+          var src = DSP.slice(u.ch, x.a, x.b), wet = declick(src, results[i].ch, u.sr, x.a > 0, x.b < len(u));
+          commit(u, DSP.concat([DSP.slice(u.ch, 0, x.a), wet, DSP.slice(u.ch, x.b, len(u))]), part ? [x.a, x.b] : null); changedAny = true;
+        });
+        grp = 0;
+        if (changedAny) report(results[results.length - 1].stats, part);
+      });
+    });
+  }
+
   /* ---- export ---- */
   function exportDialog() {
     var t = need(); if (!t) { say('Nothing to export yet.'); return; }
@@ -792,17 +860,18 @@ var CROP = (function () {
     if (music) fields.push({ k: 'music', n: 'Include backing track', type: 'checkbox', v: true });
     dialog('Export', fields, function (v) {
       work('Exporting', async function () {
-        var ch = v.sel ? DSP.slice(t.ch, t.sel[0], t.sel[1]) : t.ch, sr = t.sr, offset = v.sel ? t.sel[0] : 0;
+        var ch = v.sel ? DSP.slice(t.ch, t.sel[0], t.sel[1]) : t.ch, sr = t.sr, offset = v.sel ? t.sel[0] : 0, only = v.sel ? ch[0].length : 0;
+        if (v.all && t.muted) ch = DSP.silence(ch[0].length, ch.length);
         if (v.fx && fxOn().length) ch = await bg(fxJob(ch, sr, fxTail(sr)));
         if (v.all) tabs.forEach(function (u) {
-          if (u === t || u.muted) return; var o = DSP.resample(u.ch, u.sr / sr), n = Math.max(ch[0].length, o[0].length - offset), m = DSP.silence(n, Math.max(ch.length, o.length));
-          m.forEach(function (d, c) { d.set(ch[Math.min(c, ch.length - 1)]); var q = o[Math.min(c, o.length - 1)]; for (var i = 0; i < n && i + offset < q.length; i++) d[i] += q[i + offset]; }); ch = m;
+          if (u === t || u.muted) return; var o = DSP.resample(u.ch, u.sr / sr), n = only ? ch[0].length : Math.max(ch[0].length, o[0].length - offset), m = DSP.silence(n, Math.max(ch.length, o.length));
+          m.forEach(function (d, c) { d.set(ch[Math.min(c, ch.length - 1)]); var q = o[Math.min(c, o.length - 1)]; for (var i = 0; i < (only || n) && i + offset < q.length; i++) d[i] += q[i + offset]; }); ch = m;
         });
         if (v.music && music) ch = mixMusic(ch, sr, offset);
         ch = DSP.gain(ch, 20 * Math.log10(Math.max(0.001, MIX.voice * MIX.master)));
         if (DSP.peak(ch) > 1 && !(v.fmt === 'wav' && +v.bits === 32)) ch = DSP.normalize(ch, -0.3);
         if (+v.nc === 1) ch = [DSP.mono(ch)]; else if (ch.length === 1) ch = [ch[0], ch[0]];
-        var rate = +v.sr; if (rate !== sr) { if (rate < sr) ch = DSP.highpass === 0 ? ch : lowpassFor(ch, sr, rate); ch = DSP.resample(ch, sr / rate); }
+        var rate = +v.sr; if (v.fmt === 'mp3' && [48000, 44100, 32000, 22050].indexOf(rate) < 0) rate = 44100; if (rate !== sr) { if (rate < sr) ch = DSP.highpass === 0 ? ch : lowpassFor(ch, sr, rate); ch = DSP.resample(ch, sr / rate); }
         var blob = v.fmt === 'mp3' ? new Blob(await bg({ ch: ch, sr: rate, kbps: +v.kbps }), { type: 'audio/mpeg' }) : new Blob([DSP.wav(ch, rate, +v.bits)], { type: 'audio/wav' });
         download(blob, (v.name || 'recording').replace(/[\\/:*?"<>|]/g, '_') + '.' + v.fmt);
         say('Exported ' + (blob.size / 1048576).toFixed(2) + ' MB ' + v.fmt.toUpperCase());
@@ -823,7 +892,12 @@ var CROP = (function () {
       var j = e.data;
       try {
         var ch = j.ch, sr = j.sr, out;
-        if (j.kbps) {
+        if (j.tune) {
+          var last = -1;
+          j.tune.progress = function (p) { var v = Math.round(p * 100); if (v > last) { last = v; self.postMessage({ id: j.id, progress: v }); } };
+          var tuned = DSP.tune(ch, sr, j.tune);
+          out = { ch: tuned, stats: DSP.tune.stats };
+        } else if (j.kbps) {
           if ([44100, 48000, 32000, 22050].indexOf(sr) < 0) { ch = DSP.resample(ch, sr / 44100); sr = 44100; }
           var enc = new lamejs.Mp3Encoder(ch.length, sr, j.kbps); out = [];
           var pcm = function (c, i) { var p = new Int16Array(Math.min(1152, c.length - i)); for (var k = 0; k < p.length; k++) p[k] = Math.max(-1, Math.min(1, c[i + k])) * 32767; return p; };
@@ -845,14 +919,14 @@ var CROP = (function () {
     var run = FX.map(function (f) { return f.k + ':' + f.run.toString().replace('function (c, sr, v)', 'function (c, sr, v, noiseProf)'); });
     return libs.join(';\n') + ';\nvar RUN={' + run.join(',') + '};\n(' + workerMain.toString() + ')();';
   }
-  function bg(job) {
+  function bg(job, onProgress) {
     return new Promise(function (ok, no) {
       if (!worker) {
         worker = new Worker(URL.createObjectURL(new Blob([workerSource()], { type: 'text/javascript' })));
-        worker.onmessage = function (e) { var p = jobs[e.data.id]; delete jobs[e.data.id]; if (e.data.err) p[1](new Error(e.data.err)); else p[0](e.data.out); };
+        worker.onmessage = function (e) { var p = jobs[e.data.id]; if (e.data.progress != null) { if (p && p[2]) p[2](e.data.progress); return; } delete jobs[e.data.id]; if (e.data.err) p[1](new Error(e.data.err)); else p[0](e.data.out); };
         worker.onerror = function () { for (var k in jobs) jobs[k][1](new Error('background worker stopped, possibly out of memory')); jobs = {}; worker.terminate(); worker = null; };
       }
-      job.id = ++jobId; jobs[job.id] = [ok, no]; worker.postMessage(job);
+      job.id = ++jobId; jobs[job.id] = [ok, no, onProgress]; worker.postMessage(job);
     });
   }
   function fxJob(ch, sr, tail) { return { ch: ch, sr: sr, tail: tail, mix: MIX.fx, noise: noiseProf, fx: JSON.parse(JSON.stringify(fxOn().map(function (f) { return { k: f.k, v: fxState[f.k] }; }))) }; }
@@ -888,12 +962,14 @@ var CROP = (function () {
     var start = function (ch) {
       var full = Math.round(longest(t));
       if (together && !t.sel && !looping && full > ch[0].length) ch = DSP.concat([ch, DSP.silence(full - ch[0].length, ch.length)]);
-      var s = ac.createBufferSource(); s.buffer = toBuffer(ch, t.sr); s.connect(voiceG);
+      var s = ac.createBufferSource(); s.buffer = toBuffer(ch, t.sr);
       var end = (b === len(t) && !looping) ? ch[0].length : b;
       s.loop = looping; if (looping) { s.loopStart = (t.sel ? t.sel[0] : 0) / t.sr; s.loopEnd = b / t.sr; }
       var when = ac.currentTime + 0.02;
       var from = looping ? (t.sel ? t.sel[0] : 0) : a;
-      playing = { s: s, at: when, from: a, sr: t.sr, end: end, to: b, loop: false, music: startMusic(when, a / t.sr, looping ? 0 : (end - a) / t.sr, t) };
+      var out = fader(voiceG, when);
+      if (!t.muted) s.connect(out); else { var off = ac.createGain(); off.gain.value = 0; s.connect(off); off.connect(out); }
+      playing = { s: s, out: out, at: when, from: a, sr: t.sr, end: end, to: b, loop: false, music: startMusic(when, a / t.sr, looping ? 0 : (end - a) / t.sr, t, looping ? [from / t.sr, b / t.sr] : null) };
       if (looping) { playing.loopFrom = from; }
       if (looping) s.start(when, a / t.sr); else s.start(when, a / t.sr, (end - a) / t.sr);
       playing.looping = looping;
@@ -901,17 +977,28 @@ var CROP = (function () {
       $('xPlay').textContent = '❚❚'; tick();
     };
     if (!fxOn().length) return start(t.ch);
-    var key = t.ver + JSON.stringify(fxState) + MIX.fx;
+    var key = t.ver + JSON.stringify(fxState) + MIX.fx + '/' + noiseVer;
     if (t.cache && t.cache.key === key) return start(t.cache.ch);
     work('Preparing effects', function () {
       return bg(fxJob(t.ch, t.sr, fxTail(t.sr))).then(function (out) { t.cache = { key: key, ch: out }; if (T() === t && !rec) { start(out); say('Playing with effects'); } });
     });
   }
-  function startMusic(when, offset, dur, skip) {
-    var list = [], add = function (buf, out) { if (offset >= buf.duration) return; var m = ac.createBufferSource(); m.buffer = buf; m.connect(out); if (dur) m.start(when, offset, dur); else m.start(when, offset); list.push(m); };
+  function startMusic(when, offset, dur, skip, span) {
+    var list = [], faders = [], add = function (buf, dest) {
+      if (span && buf.duration < span[1]) {          // pad short tracks so that every track loops together
+        var full = ac.createBuffer(buf.numberOfChannels, Math.round(span[1] * buf.sampleRate), buf.sampleRate);
+        for (var c = 0; c < buf.numberOfChannels; c++) full.getChannelData(c).set(buf.getChannelData(c).subarray(0, full.length));
+        buf = full;
+      }
+      if (offset >= buf.duration) return;
+      var m = ac.createBufferSource(), v = fader(dest, when); m.buffer = buf; m.connect(v);
+      if (span) { m.loop = true; m.loopStart = span[0]; m.loopEnd = span[1]; m.start(when, offset); }
+      else if (dur) m.start(when, offset, dur); else m.start(when, offset);
+      list.push(m); faders.push(v);
+    };
     if (music) add(music.buf, musicG);
     if (together) tabs.forEach(function (u) { if (u !== skip && !u.muted && len(u)) add(toBuffer(u.ch, u.sr), voiceG); });
-    return { stop: function () { list.forEach(function (m) { try { m.stop(); } catch (e) {} }); } };
+    return { count: list.length, stop: function () { list.forEach(function (m, i) { try { m.stop(faders[i].off()); } catch (e) {} }); } };
   }
   function curPos() {
     if (!playing) return null;
@@ -922,7 +1009,7 @@ var CROP = (function () {
   function stop() {
     if (!playing) return;
     var p = playing; playing = null; p.s.onended = null;
-    try { p.s.stop(); } catch (e) {}
+    try { p.s.stop(p.out.off()); } catch (e) {}
     if (p.music) try { p.music.stop(); } catch (e) {}
     $('xPlay').textContent = '▶'; draw();
   }
@@ -942,7 +1029,9 @@ var CROP = (function () {
     navigator.mediaDevices.getUserMedia({ audio: c }).catch(function (e) { if (e.name === 'NotAllowedError') throw e; MIC.device = ''; return navigator.mediaDevices.getUserMedia({ audio: true }); }).then(function (stream) {
       if (rec !== R) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }
       var t = T(), punch = MIC.punch && t && t.sel ? { t: t, a: t.sel[0], b: t.sel[1] } : null;
-      var nc = MIC.stereo ? 2 : 1, src = ac.createMediaStreamSource(stream), node = ac.createScriptProcessor(2048, nc, nc), mute = ac.createGain(), an = ac.createAnalyser();
+      return loadWorklet().then(function (useWorklet) {
+      if (rec !== R) { stream.getTracks().forEach(function (x) { x.stop(); }); return; }
+      var nc = MIC.stereo ? 2 : 1, src = ac.createMediaStreamSource(stream), node = useWorklet ? new AudioWorkletNode(ac, 'nx-rec', { outputChannelCount: [1], channelCount: nc, channelCountMode: 'explicit', processorOptions: { nc: nc } }) : ac.createScriptProcessor(2048, nc, nc), mute = ac.createGain(), an = ac.createAnalyser();
       mute.gain.value = 0; an.fftSize = 2048;
       src.connect(an); src.connect(node); node.connect(mute); mute.connect(ac.destination);
       if (MIC.monitor) src.connect(master);
@@ -954,22 +1043,32 @@ var CROP = (function () {
       if (punch && lead) { sing = ac.createBufferSource(); sing.buffer = toBuffer(punch.t.ch, punch.t.sr); sing.connect(voiceG); sing.start(goAt - lead, punch.a / punch.t.sr - lead, lead); }
       var musicAt = punch ? punch.a / punch.t.sr : 0;
       var mus = startMusic(goAt - lead, Math.max(0, musicAt - lead), 0, punch && punch.t);
-      var skip = Math.round((goAt - ac.currentTime + (music || punch ? MIC.latency / 1000 : 0)) * ac.sampleRate);
+      R.goAt = goAt; var skip = Math.round((goAt - ac.currentTime + (music || punch ? MIC.latency / 1000 : 0)) * ac.sampleRate);
       var max = punch ? Math.round((punch.b - punch.a) / punch.t.sr * ac.sampleRate) : ac.sampleRate * 1200;
       R.starting = false; R.stream = stream; R.nodes = [src, node, mute, an]; R.an = an; R.punch = punch; R.music = mus; R.sing = sing; R.sr = ac.sampleRate; R.peaks = [];
-      node.onaudioprocess = function (e) {
-        if (rec !== R) return;
-        var L = e.inputBuffer.length, from = 0;
+      R.worklet = useWorklet; R.musicAt = musicAt; R.nc = nc; R.max = max; R.saved = 0; R.savedParts = 0; R.chunks = []; R.id = 'rec-' + Date.now();
+      holdLock(R);
+      var take = function (chans) {
+        if (rec !== R || (R.paused && !R.worklet)) return;
+        var L = chans[0].length, from = 0;
         if (skip >= L) { skip -= L; return; }
         from = skip; skip = 0;
         var n = Math.min(L - from, max - R.n), block = [];
-        for (var k = 0; k < nc; k++) block.push(e.inputBuffer.getChannelData(Math.min(k, e.inputBuffer.numberOfChannels - 1)).slice(from, from + n));
+        if (n <= 0) return;
+        for (var k = 0; k < nc; k++) block.push(chans[Math.min(k, chans.length - 1)].slice(from, from + n));
         R.parts.push(block); R.n += n;
         var p = 0; for (var q = 0; q < n; q++) p = Math.max(p, Math.abs(block[0][q])); R.peaks.push(p);
-        if (R.n >= max) setTimeout(finishRec, 0);
+        if (R.n - R.saved >= R.sr * 4) backup(R);
+        if (R.n >= max && !R.stopping) setTimeout(function () { finishRec(); say('Recording limit reached. The take is saved.'); }, 0);
       };
+      R.resync = function (samples) { skip = samples; };
+      if (useWorklet) node.port.onmessage = function (e) { if (e.data === 'done') { if (R.done) R.done(); } else take(e.data); };
+      else node.onaudioprocess = function (e) { var c = []; for (var k = 0; k < e.inputBuffer.numberOfChannels; k++) c.push(e.inputBuffer.getChannelData(k)); take(c); };
+      stream.getAudioTracks()[0].onended = function () { if (rec === R) { finishRec(); say('Microphone disconnected. What you recorded is kept.'); } };
+      $('xPause').hidden = !!punch; $('xPause').textContent = '❚❚ Pause take';
       say(count ? 'Get ready…' : 'Recording');
       tick(); listDevices();
+      });
     }).catch(function (e) {
       rec = null; $('xRec').classList.remove('on'); $('xRec').textContent = '● Record';
       say(e && e.name === 'NotFoundError' ? 'No microphone found. Connect a mic, turn on microphone access in your device settings, then reload the page.' : e && e.name === 'NotAllowedError' ? 'Microphone permission was refused. Allow it in the browser address bar, then press Record again.' : 'Could not open the microphone' + (e && e.message ? ': ' + e.message : ''));
@@ -980,12 +1079,58 @@ var CROP = (function () {
     v.gain.setValueAtTime(0.2, when); v.gain.exponentialRampToValueAtTime(0.001, when + 0.12);
     o.connect(v); v.connect(ac.destination); o.start(when); o.stop(when + 0.13);
   }
+  var workletReady = null;
+  function loadWorklet() {          // records on the audio thread, so drawing cannot drop samples
+    if (!ac.audioWorklet || !window.AudioWorkletNode) return Promise.resolve(false);
+    if (!workletReady) {
+      var src = "registerProcessor('nx-rec',class extends AudioWorkletProcessor{constructor(o){super();this.nc=o.processorOptions.nc;this.on=true;this.fresh();" +
+        "this.port.onmessage=e=>{if(e.data==='resume'){this.i=0;this.on=true;return}this.send();this.on=false;if(e.data==='flush')this.port.postMessage('done')}}" +
+        "fresh(){this.b=[];for(let k=0;k<this.nc;k++)this.b.push(new Float32Array(2048));this.i=0}" +
+        "send(){if(!this.on||!this.i)return;const out=this.b.map(x=>x.slice(0,this.i));this.port.postMessage(out,out.map(x=>x.buffer));this.i=0}" +
+        "process(inputs){if(!this.on)return true;const c=inputs[0];for(let k=0;k<this.nc;k++){const s=c[Math.min(k,c.length-1)];if(s)this.b[k].set(s,this.i);else this.b[k].fill(0,this.i,this.i+128)}this.i+=128;if(this.i>=2048)this.send();return true}})";
+      workletReady = ac.audioWorklet.addModule(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })))
+        .catch(function () { return ac.audioWorklet.addModule('data:text/javascript,' + encodeURIComponent(src)); })   // pages opened as a file
+        .then(function () { return true; }, function () { return false; });
+    }
+    return workletReady;
+  }
+  /* the take is backed up every 4 seconds, so a crash or closed page does not lose it */
+  function backup(R) {
+    if (R.n === R.saved) return;
+    var key = R.id + '-' + (100000 + R.chunks.length), part = DSP.concat(R.parts.slice(R.savedParts));
+    R.chunks.push(key); R.saved = R.n; R.savedParts = R.parts.length;
+    store(function (s) { s.put({ id: key, rec: R.id, ch: part, sr: R.sr }); });
+  }
+  function holdLock(R) { if (navigator.locks) navigator.locks.request('nx-recording', function () { return new Promise(function (ok) { R.unlock = ok; }); }); }
+  function keepTake(t, chunks) { store(function (s) { s.put(record_(t)); chunks.forEach(function (k) { s.delete(k); }); }); }
+  function pauseRec() {
+    var R = rec; if (!R || R.starting || R.stopping || R.punch) return;
+    if (!R.paused) {
+      if (ac.currentTime < R.goAt) return;
+      R.paused = true; if (R.worklet) R.nodes[1].port.postMessage('pause'); R.music.stop();
+      $('xPause').textContent = '● Resume take'; say('Take paused');
+    } else {
+      var when = ac.currentTime + 0.05;
+      R.music = startMusic(when, R.musicAt + R.n / R.sr, 0);
+      R.resync(Math.round((0.05 + (R.music.count ? MIC.latency / 1000 : 0)) * R.sr));
+      R.paused = false; if (R.worklet) R.nodes[1].port.postMessage('resume');
+      $('xPause').textContent = '❚❚ Pause take'; say('Recording');
+    }
+  }
   function finishRec() {
-    var R = rec; if (!R) return; rec = null;
-    $('xRec').classList.remove('on'); $('xRec').textContent = '● Record';
-    if (R.starting) { say('Recording cancelled'); return; }
-    R.nodes[1].onaudioprocess = null; R.nodes.forEach(function (n) { n.disconnect(); });
-    R.stream.getTracks().forEach(function (x) { x.stop(); });
+    var R = rec; if (!R || R.stopping) return;
+    $('xRec').classList.remove('on'); $('xRec').textContent = '● Record'; $('xPause').hidden = true;
+    if (R.starting) { rec = null; say('Recording cancelled'); return; }
+    R.stopping = true;
+    if (!R.worklet) return endRec(R);
+    var once = false, end = function () { if (!once) { once = true; endRec(R); } };
+    R.done = end; setTimeout(end, 400); R.nodes[1].port.postMessage('flush');
+  }
+  function endRec(R) {
+    rec = null; if (R.unlock) R.unlock();
+    if (R.nodes[1].port) R.nodes[1].port.onmessage = null; else R.nodes[1].onaudioprocess = null;
+    R.nodes.forEach(function (n) { n.disconnect(); });
+    R.stream.getTracks().forEach(function (x) { x.onended = null; x.stop(); });
     [R.music, R.sing].forEach(function (s) { if (s) try { s.stop(); } catch (e) {} });
     if (!R.n) { say('Nothing was recorded.'); refresh(); return; }
     var ch = DSP.concat(R.parts);
@@ -996,10 +1141,10 @@ var CROP = (function () {
         var s = part[Math.min(c, part.length - 1)];
         for (var i = 0; i < n; i++) { var w = Math.min(1, i / fadeN, (n - 1 - i) / fadeN); d[a + i] = d[a + i] * (1 - w) + s[i] * w; }
       });
-      commit(t, out, [a, a + n], a); say('Punch-in recorded. Undo if you want the old take back.');
+      commit(t, out, [a, a + n], a); keepTake(t, R.chunks); say('Punch-in recorded. Undo if you want the old take back.');
     } else {
       var k = 1; while (tabs.some(function (x) { return x.name === 'My Recording ' + k; })) k++;
-      addTab('My Recording ' + k, ch, R.sr); say('Recording saved. Drag to select, then Crop to selection.');
+      keepTake(addTab('My Recording ' + k, ch, R.sr), R.chunks); say('Recording saved. Drag to select, then Crop to selection.');
     }
   }
   function listDevices() {
@@ -1159,7 +1304,7 @@ var CROP = (function () {
       var bar = $('xMeter').firstChild; bar.style.width = Math.max(0, Math.min(100, (20 * Math.log10(p + 1e-6) + 60) / 60 * 100)) + '%';
       bar.style.background = p > 0.97 ? '#ef4444' : p > 0.6 ? '#f59e0b' : '#22c55e';
       pitchMeter(d);
-      if (rec && !rec.starting) { var s = rec.n / rec.sr; $('xTime').textContent = fmt(s); if (s) say('Recording…' + (p > 0.97 ? ' TOO LOUD, move back from the mic' : '')); }
+      if (rec && !rec.starting && !rec.paused) { var s = rec.n / rec.sr; $('xTime').textContent = fmt(s); if (s) say('Recording…' + (p > 0.97 ? ' TOO LOUD, move back from the mic' : '')); }
       if (playing && t) {
         var pos = curPos(); $('xTime').textContent = fmt(pos / t.sr);
         if (X(t, pos) > W * 0.95 || X(t, pos) < 0) { t.start = pos - W * t.spp * 0.05; clampView(t); refresh(); }
@@ -1301,16 +1446,18 @@ var CROP = (function () {
   /* ---- autosave on this device ---- */
   var db = null, saveTimers = {};
   function store(fn) { if (!db) return; try { var tx = db.transaction('t', 'readwrite'); tx.onerror = tx.onabort = function () { $('xSaved').textContent = 'Not saved: storage full. Export your work.'; }; tx.oncomplete = function () { $('xSaved').textContent = 'Saved on this device ✓'; }; fn(tx.objectStore('t')); } catch (e) { $('xSaved').textContent = 'Autosave unavailable'; } }
-  function save(t) { saveOrder(); $('xSaved').textContent = ''; clearTimeout(saveTimers[t.id]); saveTimers[t.id] = setTimeout(function () { if (tabs.indexOf(t) >= 0) store(function (s) { s.put({ id: t.id, name: t.name, ch: t.ch, sr: t.sr }); }); }, 800); }
+  function save(t) { saveOrder(); $('xSaved').textContent = ''; clearTimeout(saveTimers[t.id]); saveTimers[t.id] = setTimeout(function () { if (tabs.indexOf(t) >= 0) store(function (s) { s.put(record_(t)); }); }, 800); }
+  function record_(t) { return { id: t.id, name: t.name, ch: t.ch, sr: t.sr, muted: !!t.muted }; }
   try {
     var req = indexedDB.open('nxCrop', 1);
     req.onupgradeneeded = function () { req.result.createObjectStore('t', { keyPath: 'id' }); };
     req.onsuccess = function () {
       db = req.result;
       db.transaction('t').objectStore('t').getAll().onsuccess = function (e) {
-        e.target.result.forEach(function (r) {
+        recover(e.target.result.filter(function (r) { return r.rec; }));
+        e.target.result.filter(function (r) { return !r.rec; }).forEach(function (r) {
           if (tabs.some(function (x) { return x.id === r.id; })) return;
-          tabs.push({ id: r.id, name: r.name, ch: r.ch, sr: r.sr, sel: null, pos: 0, start: 0, spp: 0, undo: [], redo: [], ver: 0, silences: [] });
+          tabs.push({ id: r.id, name: r.name, ch: r.ch, sr: r.sr, muted: r.muted, sel: null, pos: 0, start: 0, spp: 0, undo: [], redo: [], ver: 0, silences: [] });
           uid = Math.max(uid, r.id);
         });
         try {
@@ -1322,6 +1469,20 @@ var CROP = (function () {
       };
     };
   } catch (e) {}
+  function recover(chunks) {
+    if (!chunks.length) return;
+    var run = function () {
+      var takes = {};
+      chunks.sort(function (a, b) { return a.id < b.id ? -1 : 1; }).forEach(function (c) { (takes[c.rec] = takes[c.rec] || []).push(c); });
+      Object.keys(takes).forEach(function (k) {
+        var list = takes[k];
+        keepTake(addTab('Recovered recording', DSP.concat(list.map(function (c) { return c.ch; })), list[0].sr), list.map(function (c) { return c.id; }));
+      });
+      say('An unfinished recording was recovered.');
+    };
+    // only when no other window is still recording
+    if (navigator.locks) navigator.locks.request('nx-recording', { ifAvailable: true }, function (lock) { if (lock) run(); }); else run();
+  }
   function prefs() { try { localStorage.setItem('nxCropPrefs', JSON.stringify({ MIC: MIC, MIX: MIX })); } catch (e) {} }
   try { var saved = JSON.parse(localStorage.getItem('nxCropPrefs') || '{}'); for (var k in saved.MIC) MIC[k] = saved.MIC[k]; for (var j in saved.MIX) MIX[j] = saved.MIX[j]; } catch (e) {}
 
@@ -1343,7 +1504,7 @@ var CROP = (function () {
     work('Applying effects', function () {
       return Promise.all(jobsList.map(bg)).then(function (parts) {
         grp = ++gid;
-        list.forEach(function (x, i) { var u = x.u; commit(u, DSP.concat([DSP.slice(u.ch, 0, x.a), parts[i], DSP.slice(u.ch, x.b, len(u))]), !editAll && t.sel ? [x.a, x.a + parts[i][0].length] : null); });
+        list.forEach(function (x, i) { var u = x.u; commit(u, DSP.concat([DSP.slice(u.ch, 0, x.a), declick(DSP.slice(u.ch, x.a, x.b), parts[i], u.sr, x.a > 0, x.b < len(u)), DSP.slice(u.ch, x.b, len(u))]), !editAll && t.sel ? [x.a, x.a + parts[i][0].length] : null); });
         grp = 0;
         FX.forEach(function (f) { fxState[f.k].on = false; }); buildRack(); say('Effects applied');   // baked in, so do not apply twice
       });
@@ -1352,9 +1513,10 @@ var CROP = (function () {
   $('xApply').onclick = applyFx;
   $('xExport').onclick = exportDialog;
   $('xRec').onclick = record;
+  $('xPause').onclick = pauseRec;
   $('xPlay').onclick = function () { if (playing) pause(); else play(); };
   [['xAll', function () { editAll = !editAll; return editAll; }], ['xTog', function () { stop(); together = !together; return together; }]].forEach(function (q) { $(q[0]).onclick = function () { this.classList.toggle('on', q[1]()); draw(); }; });
-  $('xMute').onclick = function () { var t = T(); if (t) { stop(); t.muted = !t.muted; draw(); } };
+  $('xMute').onclick = function () { var t = T(); if (t) { stop(); t.muted = !t.muted; save(t); draw(); say(t.name + (t.muted ? ' muted' : ' unmuted')); } };
   $('xStop').onclick = function () { if (rec) { finishRec(); return; } var t = T(); stop(); if (t) { t.pos = t.sel ? t.sel[0] : 0; t.start = Math.min(t.start, t.pos); refresh(); } };
   function jump(sec) { var t = need(); if (!t) return; var was = !!playing, p = was ? curPos() : t.pos; stop(); t.pos = Math.max(0, Math.min(len(t), Math.round(p + sec * t.sr))); if (was) play(t.pos); refresh(); }
   $('xRew').onclick = function () { jump(-5); };
@@ -1448,9 +1610,49 @@ async function split(L,R,power,prog){const N=4096,H=1024,n=L.length,v=new Float3
   fft(x,y,true);for(let i=0;i<N;i++){const p=s+i;if(p>=0&&p<n)v[p]+=x[i]*w[i]/N/2}
   if(!(k%40)){prog(Math.max(0,s/n));await wait()}}
  return{vocal:[v],music:[L,R].map(ch=>ch.map((s,i)=>s-v[i]))}}
+/* AI separation: two trained MDX-Net models (Ultimate Vocal Remover project), run on this device */
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/',HF='https://huggingface.co/',
+ MODELS={vocal:{file:'UVR-MDX-NET-Voc_FT.onnx',nfft:7680,comp:1.021,urls:[HF+'Politrees/UVR_resources/resolve/main/models/MDXNet/UVR-MDX-NET-Voc_FT.onnx']},
+ music:{file:'UVR-MDX-NET-Inst_HQ_3.onnx',nfft:6144,comp:1.022,urls:[HF+'seanghay/uvr_models/resolve/main/UVR-MDX-NET-Inst_HQ_3.onnx',HF+'Politrees/UVR_resources/resolve/main/models/MDXNet/UVR-MDX-NET-Inst_HQ_3.onnx']}};
+function anyFFT(n){let m=n,p=1;for(const f of[3,5])while(!(m%f)){m/=f;p*=f}
+ const C=new Float64Array(n),S=new Float64Array(n);for(let i=0;i<n;i++){C[i]=Math.cos(2*Math.PI*i/n);S[i]=Math.sin(2*Math.PI*i/n)}
+ const sub=Array.from({length:p},()=>[new Float64Array(m),new Float64Array(m)]);
+ return(re,im,inv,or,oi)=>{for(let r=0;r<p;r++){const[a,b]=sub[r];for(let i=0;i<m;i++){a[i]=re[i*p+r];b[i]=im[i*p+r]}fft(a,b,inv)}
+  const s=inv?1:-1;for(let k=0;k<n;k++){let x=0,y=0,t=0;const j=k%m;for(let r=0;r<p;r++){const a=sub[r][0][j],b=sub[r][1][j],c=C[t],d=s*S[t];x+=a*c-b*d;y+=a*d+b*c;t+=k;if(t>=n)t-=n}or[k]=x;oi[k]=y}}}
+async function separate(ch,m,run,prog){const N=m.nfft,H=1024,F=3072,T=256,LEN=H*(T-1),trim=N/2,use=LEN-N,step=Math.floor(use*.75),n=ch[0].length,
+ out=[new Float32Array(n),new Float32Array(n)],sum=new Float32Array(n),dft=anyFFT(N),win=new Float64Array(N).map((_,i)=>.5-.5*Math.cos(2*Math.PI*i/N)),
+ re=new Float64Array(N),im=new Float64Array(N),or=new Float64Array(N),oi=new Float64Array(N),total=Math.ceil((n+trim)/step);
+ for(let s=-trim,k=0;s<n;s+=step,k++){prog(k/total);await wait();const x=new Float32Array(4*F*T);
+  for(let c=0;c<2;c++){const g=new Float32Array(LEN);for(let i=0;i<LEN;i++){const p=s+i;if(p>=0&&p<n)g[i]=ch[c][p]}
+   for(let t=0;t<T;t++){for(let i=0;i<N;i++){let j=t*H+i-N/2;if(j<0)j=-j;if(j>=LEN)j=2*LEN-2-j;re[i]=g[j]*win[i];im[i]=0}dft(re,im,false,or,oi);
+    for(let f=3;f<F;f++){x[(2*c*F+f)*T+t]=or[f];x[((2*c+1)*F+f)*T+t]=oi[f]}}}
+  const y=await run(x);
+  for(let c=0;c<2;c++){const buf=new Float64Array(LEN+N),ws=new Float64Array(LEN+N);
+   for(let t=0;t<T;t++){re.fill(0);im.fill(0);for(let f=0;f<F;f++){const a=y[(2*c*F+f)*T+t],b=y[((2*c+1)*F+f)*T+t];re[f]=a;im[f]=f?b:0;if(f&&f<N/2){re[N-f]=a;im[N-f]=-b}}
+    dft(re,im,true,or,oi);for(let i=0;i<N;i++){buf[t*H+i]+=or[i]/N*win[i];ws[t*H+i]+=win[i]*win[i]}}
+   for(let j=0;j<use;j++){const p=s+trim+j;if(p<0||p>=n)continue;const w=Math.min(j+1,use-j)/use;out[c][p]+=w*m.comp*buf[trim+j+N/2]/(ws[trim+j+N/2]||1);if(!c)sum[p]+=w}}}
+ for(const o of out)for(let i=0;i<n;i++)o[i]/=sum[i]||1;return out}
+function modelDb(mode,fn){return new Promise((ok,no)=>{const o=indexedDB.open('nxModels',1);o.onupgradeneeded=()=>o.result.createObjectStore('m');o.onerror=()=>no(o.error);
+ o.onsuccess=()=>{const tx=o.result.transaction('m',mode),r=fn(tx.objectStore('m'));tx.oncomplete=()=>{o.result.close();ok(r.result)};tx.onerror=tx.onabort=()=>{o.result.close();no(tx.error)}}})}
+const picked={};
+const keep=async(name,blob)=>{picked[name]=blob;try{await modelDb('readwrite',s=>s.put(blob,name))}catch(e){}};
+async function getModel(m,say){if(picked[m.file])return picked[m.file].arrayBuffer();
+ try{const b=await modelDb('readonly',s=>s.get(m.file));if(b)return await b.arrayBuffer()}catch(e){}
+ for(const url of m.urls){try{const r=await fetch(url);if(!r.ok)continue;const rd=r.body.getReader(),parts=[];let got=0;
+   for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;say('Downloading AI model (first time only): '+Math.round(got/1048576)+' of 64 MB')}
+   if(got<6e7)continue;const blob=new Blob(parts);await keep(m.file,blob);return await blob.arrayBuffer()}catch(e){}}
+ throw Error('Could not download the AI model. Check your internet, or get '+m.file+' yourself and add it with “Add model files”.')}
+async function aiStem(ch,kind,say,prog){const m=MODELS[kind];
+ if(!window.ort)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=ORT+'ort.webgpu.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('Could not load the AI engine. Check your internet.'))};document.head.appendChild(s)});
+ ort.env.wasm.wasmPaths=ORT;const data=await getModel(m,say);say('Starting the AI model…');
+ const ses=await ort.InferenceSession.create(data,{executionProviders:navigator.gpu?['webgpu','wasm']:['wasm']});
+ try{const t0=Date.now();return await separate(ch,m,async x=>(await ses.run({[ses.inputNames[0]]:new ort.Tensor('float32',x,[1,4,3072,256])}))[ses.outputNames[0]].data,
+  p=>{prog(p);say('AI is separating the '+kind+'… '+Math.round(p*100)+'%'+(p>0?', about '+Math.ceil((Date.now()-t0)/p*(1-p)/60000)+' min left':'')+'. Keep this screen open.')})}
+ finally{await ses.release()}}
 function build(id,label,title,text,accept,sep){const el=document.getElementById(id),btn=document.createElement('button');btn.textContent=label;document.querySelector('nav').appendChild(btn);
  el.innerHTML=`<div><h2>${title}</h2><p>${text}</p><label class="drop"><input type="file" accept="${accept}"><span>Tap to choose a file, or drop it here</span></label>
- <div class="opts">${sep?'<label>Get <select class="what"><option value="both">Both</option><option value="vocal">Vocals only</option><option value="music">Music only</option></select></label><label>Separation <select class="pow"><option value="2">Gentle</option><option value="6" selected>Balanced</option><option value="16">Strong</option></select></label>':''}<label>Quality <select class="kb"><option>128</option><option selected>192</option><option>320</option></select> kbps</label><button class="go" disabled>${sep?'Extract':'Convert to MP3'}</button></div><progress max="1" value="0" hidden></progress><p class="msg" role="status"></p><div class="res"></div></div>`;
+ <div class="opts">${sep?'<label>Get <select class="what"><option value="both">Both</option><option value="vocal">Vocals only</option><option value="music">Music only</option></select></label><label>Method <select class="how"><option value="ai">AI (best)</option><option value="quick">Quick (old)</option></select></label><label>Quick strength <select class="pow"><option value="2">Gentle</option><option value="6" selected>Balanced</option><option value="16">Strong</option></select></label>':''}<label>Quality <select class="kb"><option>128</option><option selected>192</option><option>320</option></select> kbps</label><button class="go" disabled>${sep?'Extract':'Convert to MP3'}</button></div><progress max="1" value="0" hidden></progress><p class="msg" role="status"></p><div class="res"></div>${sep?'<p><label style="text-decoration:underline">Add model files (only if download fails)<input type="file" class="mf" accept=".onnx" multiple></label></p>':''}</div>`;
+ if(sep)q(el,'.mf').onchange=async e=>{for(const f of e.target.files)await keep(f.name,f);msg.textContent='Model files added.'};
  const input=q(el,'input'),drop=q(el,'.drop'),go=q(el,'.go'),bar=q(el,'progress'),msg=q(el,'.msg'),res=q(el,'.res');let file,busy=false,urls=[];
  const pick=f=>{if(!f||busy)return;file=f;q(drop,'span').textContent=f.name;go.disabled=false;msg.textContent=''};
  input.onchange=()=>pick(input.files[0]);drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');pick(e.dataTransfer.files[0])};
@@ -1459,9 +1661,11 @@ function build(id,label,title,text,accept,sep){const el=document.getElementById(
   let note='';try{let b;try{b=await decode(file)}catch(e){throw Error('This browser could not read audio from that file. Check that it has sound, or try Chrome.')}
    const L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L,base=file.name.replace(/\.[^.]+$/,''),kb=+q(el,'.kb').value;
    if(!sep){msg.textContent='Making the MP3…';add(base+'.mp3',await mp3(b.numberOfChannels>1?[L,R]:[L],kb,p=>bar.value=p))}
-   else{if(L.every((s,i)=>Math.abs(s-R[i])<.001))throw Error('This file is mono, so vocals and music cannot be told apart. Try a stereo version.');
-    msg.textContent='Separating vocals and music…';const parts=await split(L,R,+q(el,'.pow').value,p=>bar.value=p),what=q(el,'.what').value;
-    let all=0,left=0;for(let i=0;i<L.length;i++){all+=L[i]*L[i]+R[i]*R[i];left+=parts.music[0][i]**2+parts.music[1][i]**2}const share=left/(all||1);note=share<.1?' Warning: almost the whole song sits in the centre, so this method cannot separate it well. An AI separator will do much better.':share>.95?' Warning: very little was found in the centre, so the music will sound close to the original.':'';
+   else{const ai=q(el,'.how').value=='ai';if(!ai&&L.every((s,i)=>Math.abs(s-R[i])<.001))throw Error('This file is mono, so vocals and music cannot be told apart. Try a stereo version.');
+    const what=q(el,'.what').value,parts={};
+    if(ai){for(const k of ['vocal','music'])if(what=='both'||what==k)parts[k]=await aiStem([L,R],k,t=>msg.textContent=t,p=>bar.value=p)}
+    else{msg.textContent='Separating vocals and music…';Object.assign(parts,await split(L,R,+q(el,'.pow').value,p=>bar.value=p))
+    let all=0,left=0;for(let i=0;i<L.length;i++){all+=L[i]*L[i]+R[i]*R[i];left+=parts.music[0][i]**2+parts.music[1][i]**2}const share=left/(all||1);note=share<.1?' Warning: almost the whole song sits in the centre, so this method cannot separate it well. An AI separator will do much better.':share>.95?' Warning: very little was found in the centre, so the music will sound close to the original.':''}
     for(const k of ['vocal','music'])if(what=='both'||what==k){msg.textContent='Saving the '+k+' MP3…';add(base+' - '+k+'.mp3',await mp3(parts[k],kb,p=>bar.value=p))}}
    msg.textContent='Done. Play it below, then download.'+(sep?note:'')}
   catch(e){msg.textContent=e.message||'Something went wrong. Try a shorter file.'}
@@ -1469,7 +1673,7 @@ function build(id,label,title,text,accept,sep){const el=document.getElementById(
  panels.push([el,btn]);
  btn.onclick=()=>{if(!document.getElementById('crop').hidden)document.querySelector('[data-m="'+mode+'"]').click();show(el);btn.blur()}}
 function show(el){panels.forEach(([p,b])=>{p.hidden=p!==el;b.classList.toggle('on',p===el)});document.querySelector('main').style.display=el?'none':'';if(el)document.querySelectorAll('[data-m],#cropBtn').forEach(b=>b.classList.remove('on'))}
-build('nxSep','Vocal remover','Split vocals and music','Choose a stereo MP3. You can save the vocals, the music, or both. Results vary by song: instruments in the centre can stay with the voice.','audio/*,.mp3',true);
+build('nxSep','Vocal remover','Split vocals and music','Choose a song. AI mode downloads two models once (about 64 MB each) and then runs on your device. It can take many minutes on a phone.','audio/*,.mp3',true);
 build('nxConv','MP4 to MP3','Turn a video into MP3','Choose an MP4 video and save its sound as an MP3. Your file stays on your device.','video/mp4,.mp4,.m4a,.mov',false);
 document.querySelectorAll('[data-m],#cropBtn').forEach(b=>b.addEventListener('click',()=>{const c=b.id=='cropBtn';show(null);if(c){document.querySelector('main').style.display='none';b.classList.add('on')}else b.classList.add('on')}));
 })()</script>
