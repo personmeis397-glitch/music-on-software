@@ -38,7 +38,7 @@ main{flex:1;display:flex;min-height:0;gap:4px}iframe{flex:1;min-width:0;border:1
 </style>
 <div id="crop" hidden>
 <div class="bar"><button id="xRec" >● Record</button><button id="xPause" hidden>❚❚ Pause take</button><button id="xPlay" aria-label="Play or pause">▶</button><button id="xStop" aria-label="Stop">■</button><button id="xRew" >⏪</button><button id="xFwd" >⏩</button><button id="xLoop" >Loop</button><span id="xTime">00:00.000</span><button id="xUndo" >↶ Undo</button><button id="xRedo" >↷ Redo</button><button id="xIn" >Zoom +</button><button id="xOut" >Zoom −</button><button id="xFit" >Fit</button><button id="xZSel" >Zoom selection</button><button id="xMax" >Full space</button><button id="xExport" >Export</button></div>
-<div class="bar"><label class="b">Open file<input id="xOpen" type="file" accept="audio/*" multiple hidden></label><label class="b">Backing track<input id="xMusic" type="file" accept="audio/*" hidden></label><button id="xNoMusic" hidden>✕</button><button id="xAll">Edit all tracks</button><button id="xTog" class="on">Play together</button><button id="xMute">Mute track</button><button id="xTakes" >Synth/piano takes</button><button id="xMic" >Mic setup</button><button id="xTogT" >Tools</button><button id="xTogF" >Effects</button><button id="xTogB" >Details</button><div id="xMeter"><i></i></div><span id="xNote">—</span><div id="xCents"><i></i></div></div>
+<div class="bar"><label class="b">Open file<input id="xOpen" type="file" accept="audio/*" multiple hidden></label><label class="b">Backing track<input id="xMusic" type="file" accept="audio/*" hidden></label><button id="xNoMusic" hidden>✕</button><button id="xAll">Edit all tracks</button><button id="xTog">Play together</button><button id="xMute">Mute track</button><button id="xTakes" >Synth/piano takes</button><button id="xMic" >Mic setup</button><button id="xTogT" >Tools</button><button id="xTogF" >Effects</button><button id="xTogB" >Details</button><div id="xMeter"><i></i></div><span id="xNote">—</span><div id="xCents"><i></i></div></div>
 <div class="mid"><div id="xTools"><button data-t="select">Select</button><button data-t="move">Move</button><button data-a="trim">Crop</button><button data-a="keep">Keep only</button><button data-a="cut">Cut</button><button data-a="copy">Copy</button><button data-a="paste">Paste</button><button data-a="del">Delete</button><button data-a="split">Split</button><button data-a="dup">Duplicate</button><button data-a="merge">Merge</button><button data-a="mute">Silence</button><button data-a="gap">Add gap</button><button data-a="fadeIn">Fade in</button><button data-a="fadeOut">Fade out</button><button data-a="volume">Volume</button><button data-a="normalize">Normalize</button><button data-a="noise">Noise clean</button><button data-a="silence">Find silence</button><button data-a="tune">Auto-tune</button><button data-a="pitch">Pitch</button><button data-a="speed">Speed</button><button data-a="fitlen">Fit length</button><button data-a="reverse">Reverse</button><button data-t="brush">FX brush</button><button data-a="convert">Convert</button></div>
 <div class="center"><div class="bar" id="xTabs"></div><div id="xWrap"><canvas id="xWave"></canvas><div id="xEmpty">Press Record to sing, or Open file.<br>Drag to select, then Crop.</div></div><input id="xScroll" type="range" min="0" max="1000" aria-label="Scroll">
 <div id="xLow" hidden><div class="bar">Start <input class="t" id="xS" type="text">End <input class="t" id="xE" type="text">Length <input class="t" id="xL" type="text" readonly></div><canvas id="xSpec"></canvas></div></div>
@@ -536,7 +536,7 @@ var CROP = (function () {
     tabs.push(t); cur = tabs.length - 1; fit(); changed(t); return t;
   }
   function show(i) { stop(); var o = T(); cur = i; var t = T(); if (o && t && o !== t && o.spp) { t.spp = o.spp / o.sr * t.sr; t.start = o.start / o.sr * t.sr; clampView(t); } refresh(); }
-  var together = true, editAll = false, LH = 0;
+  var together = false, editAll = false, LH = 0;
   function longest(t) { return Math.max.apply(null, tabs.map(function (u) { return len(u) / u.sr * t.sr; }).concat([len(t)])); }
   function span(t, u) { return t.sel ? [Math.min(len(u), Math.round(t.sel[0] / t.sr * u.sr)), Math.min(len(u), Math.round(t.sel[1] / t.sr * u.sr))] : [0, len(u)]; }
   var grp = 0, gid = 0; function every(fn) { var t = T(); grp = ++gid; tabs.map(function (u) { return [u, span(t, u)]; }).forEach(function (p) { if (p[1][1] > p[1][0]) fn(p[0], p[1][0], p[1][1]); }); grp = 0; }
@@ -1506,7 +1506,7 @@ var CROP = (function () {
         grp = ++gid;
         list.forEach(function (x, i) { var u = x.u; commit(u, DSP.concat([DSP.slice(u.ch, 0, x.a), declick(DSP.slice(u.ch, x.a, x.b), parts[i], u.sr, x.a > 0, x.b < len(u)), DSP.slice(u.ch, x.b, len(u))]), !editAll && t.sel ? [x.a, x.a + parts[i][0].length] : null); });
         grp = 0;
-        FX.forEach(function (f) { fxState[f.k].on = false; }); buildRack(); say('Effects applied');   // baked in, so do not apply twice
+        FX.forEach(function (f) { fxState[f.k].on = false; }); buildRack(); say(MIX.fx > 0 ? 'Effects applied to ' + list.map(function (x) { return x.u.name; }).join(', ') + '. Press Play to hear it.' : 'Nothing changed: the Effects level slider is at 0. Press Undo, raise it and apply again.');   // baked in, so do not apply twice
       });
     });
   }
@@ -1642,13 +1642,28 @@ async function getModel(m,say){if(picked[m.file])return picked[m.file].arrayBuff
    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;say('Downloading AI model (first time only): '+Math.round(got/1048576)+' of 64 MB')}
    if(got<6e7)continue;const blob=new Blob(parts);await keep(m.file,blob);return await blob.arrayBuffer()}catch(e){}}
  throw Error('Could not download the AI model. Check your internet, or get '+m.file+' yourself and add it with “Add model files”.')}
-async function aiStem(ch,kind,say,prog){const m=MODELS[kind];
- if(!window.ort)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=ORT+'ort.webgpu.min.js';s.onload=ok;s.onerror=()=>{s.remove();no(Error('Could not load the AI engine. Check your internet.'))};document.head.appendChild(s)});
- ort.env.wasm.wasmPaths=ORT;const data=await getModel(m,say);say('Starting the AI model…');
- const ses=await ort.InferenceSession.create(data,{executionProviders:navigator.gpu?['webgpu','wasm']:['wasm']});
- try{const t0=Date.now();return await separate(ch,m,async x=>(await ses.run({[ses.inputNames[0]]:new ort.Tensor('float32',x,[1,4,3072,256])}))[ses.outputNames[0]].data,
-  p=>{prog(p);say('AI is separating the '+kind+'… '+Math.round(p*100)+'%'+(p>0?', about '+Math.ceil((Date.now()-t0)/p*(1-p)/60000)+' min left':'')+'. Keep this screen open.')})}
+async function aiStem(ch,kind,say,prog){const model=MODELS[kind],data=await getModel(model,say);say('Starting the AI model…');
+ return background({type:'ai',ch,kind,model,data},say,prog)}
+/* Heavy work runs in a background worker, so the piano and synth stay smooth while extracting. */
+async function separateAI(j,say,prog){const m=j.model;importScripts(ORT+'ort.webgpu.min.js');ort.env.wasm.wasmPaths=ORT;
+ ort.env.wasm.numThreads=Math.max(1,Math.floor((navigator.hardwareConcurrency||2)/2));/* leave cores free for playing */
+ const ses=await ort.InferenceSession.create(j.data,{executionProviders:navigator.gpu?['webgpu','wasm']:['wasm']});
+ try{const t0=Date.now();return await separate(j.ch,m,async x=>(await ses.run({[ses.inputNames[0]]:new ort.Tensor('float32',x,[1,4,3072,256])}))[ses.outputNames[0]].data,
+  p=>{prog(p);say('AI is separating the '+j.kind+'… '+Math.round(p*100)+'%'+(p>0?', about '+Math.ceil((Date.now()-t0)/p*(1-p)/60000)+' min left':'')+'. You can keep playing.')})}
  finally{await ses.release()}}
+async function quickSplit(j,prog){const[L,R]=j.ch;if(L.every((s,i)=>Math.abs(s-R[i])<.001))throw Error('This file is mono, so vocals and music cannot be told apart. Try a stereo version.');
+ const parts=await split(L,R,j.power,prog);let all=0,left=0;for(let i=0;i<L.length;i++){all+=L[i]*L[i]+R[i]*R[i];left+=parts.music[0][i]**2+parts.music[1][i]**2}
+ return{parts,share:left/(all||1)}}
+function workerMain(){onmessage=async e=>{const j=e.data,say=t=>postMessage({say:t}),prog=p=>postMessage({prog:p});
+ try{const out=j.type=='mp3'?await mp3(j.ch,j.kbps,prog):j.type=='split'?await quickSplit(j,prog):await separateAI(j,say,prog);postMessage({done:true,out})}
+ catch(err){postMessage({error:err&&err.message||'Something went wrong. Try a shorter file.'})}}}
+let workerUrl;
+function background(job,say,prog){if(!workerUrl){const lame=[...document.scripts].find(x=>/^\s*function lamejs/.test(x.textContent)).textContent;
+  workerUrl=URL.createObjectURL(new Blob([lame,'\n;const wait=()=>new Promise(r=>setTimeout(r)),ORT='+JSON.stringify(ORT)+';\n'+[mp3,fft,split,anyFFT,separate,separateAI,quickSplit].join('\n')+'\n('+workerMain+')()'],{type:'text/javascript'}))}
+ return new Promise((ok,no)=>{const w=new Worker(workerUrl),end=(f,v)=>{w.terminate();f(v)};
+  w.onmessage=e=>{const d=e.data;if(d.say)say(d.say);else if(d.prog!=null)prog(d.prog);else if(d.done)end(ok,d.out);else end(no,Error(d.error))};
+  w.onerror=()=>end(no,Error('The background worker stopped, possibly out of memory. Try a shorter file.'));
+  w.postMessage(job)})}
 function build(id,label,title,text,accept,sep){const el=document.getElementById(id),btn=document.createElement('button');btn.textContent=label;document.querySelector('nav').appendChild(btn);
  el.innerHTML=`<div><h2>${title}</h2><p>${text}</p><label class="drop"><input type="file" accept="${accept}"><span>Tap to choose a file, or drop it here</span></label>
  <div class="opts">${sep?'<label>Get <select class="what"><option value="both">Both</option><option value="vocal">Vocals only</option><option value="music">Music only</option></select></label><label>Method <select class="how"><option value="ai">AI (best)</option><option value="quick">Quick (old)</option></select></label><label>Quick strength <select class="pow"><option value="2">Gentle</option><option value="6" selected>Balanced</option><option value="16">Strong</option></select></label>':''}<label>Quality <select class="kb"><option>128</option><option selected>192</option><option>320</option></select> kbps</label><button class="go" disabled>${sep?'Extract':'Convert to MP3'}</button></div><progress max="1" value="0" hidden></progress><p class="msg" role="status"></p><div class="res"></div>${sep?'<p><label style="text-decoration:underline">Add model files (only if download fails)<input type="file" class="mf" accept=".onnx" multiple></label></p>':''}</div>`;
@@ -1660,13 +1675,12 @@ function build(id,label,title,text,accept,sep){const el=document.getElementById(
  go.onclick=async()=>{busy=true;go.disabled=input.disabled=true;bar.hidden=false;bar.value=0;urls.forEach(URL.revokeObjectURL);urls=[];res.innerHTML='';msg.textContent='Reading the audio…';
   let note='';try{let b;try{b=await decode(file)}catch(e){throw Error('This browser could not read audio from that file. Check that it has sound, or try Chrome.')}
    const L=b.getChannelData(0),R=b.numberOfChannels>1?b.getChannelData(1):L,base=file.name.replace(/\.[^.]+$/,''),kb=+q(el,'.kb').value;
-   if(!sep){msg.textContent='Making the MP3…';add(base+'.mp3',await mp3(b.numberOfChannels>1?[L,R]:[L],kb,p=>bar.value=p))}
-   else{const ai=q(el,'.how').value=='ai';if(!ai&&L.every((s,i)=>Math.abs(s-R[i])<.001))throw Error('This file is mono, so vocals and music cannot be told apart. Try a stereo version.');
-    const what=q(el,'.what').value,parts={};
+   if(!sep){msg.textContent='Making the MP3…';add(base+'.mp3',await background({type:'mp3',ch:b.numberOfChannels>1?[L,R]:[L],kbps:kb},null,p=>bar.value=p))}
+   else{const ai=q(el,'.how').value=='ai';const what=q(el,'.what').value,parts={};
     if(ai){for(const k of ['vocal','music'])if(what=='both'||what==k)parts[k]=await aiStem([L,R],k,t=>msg.textContent=t,p=>bar.value=p)}
-    else{msg.textContent='Separating vocals and music…';Object.assign(parts,await split(L,R,+q(el,'.pow').value,p=>bar.value=p))
-    let all=0,left=0;for(let i=0;i<L.length;i++){all+=L[i]*L[i]+R[i]*R[i];left+=parts.music[0][i]**2+parts.music[1][i]**2}const share=left/(all||1);note=share<.1?' Warning: almost the whole song sits in the centre, so this method cannot separate it well. An AI separator will do much better.':share>.95?' Warning: very little was found in the centre, so the music will sound close to the original.':''}
-    for(const k of ['vocal','music'])if(what=='both'||what==k){msg.textContent='Saving the '+k+' MP3…';add(base+' - '+k+'.mp3',await mp3(parts[k],kb,p=>bar.value=p))}}
+    else{msg.textContent='Separating vocals and music…';const r=await background({type:'split',ch:[L,R],power:+q(el,'.pow').value},null,p=>bar.value=p);Object.assign(parts,r.parts);
+     note=r.share<.1?' Warning: almost the whole song sits in the centre, so this method cannot separate it well. An AI separator will do much better.':r.share>.95?' Warning: very little was found in the centre, so the music will sound close to the original.':''}
+    for(const k of ['vocal','music'])if(what=='both'||what==k){msg.textContent='Saving the '+k+' MP3…';add(base+' - '+k+'.mp3',await background({type:'mp3',ch:parts[k],kbps:kb},null,p=>bar.value=p))}}
    msg.textContent='Done. Play it below, then download.'+(sep?note:'')}
   catch(e){msg.textContent=e.message||'Something went wrong. Try a shorter file.'}
   busy=false;go.disabled=input.disabled=false;bar.hidden=true};
